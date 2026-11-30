@@ -41,9 +41,9 @@ The navigation on the left of every page lists the Spaces. Each one has tabs tha
 | **Knowledge** | Find what the brain knows, and everything that came in | Documents · People · Orgs · Inbox (What came in?: everything ingested, with what it produced; the captures still waiting are in Home's Inbox tab) |
 | **Archive** (linked from System) | Find finished and archived records | One tab per database |
 
-**Area pages** collect everything for one area: its goals, projects, tasks and meetings in views, and its people and clients as lists at the top. The brain adds a **Brief** toggle at the end: the area's projects with their status, and its recent decisions and open questions. Open one from Plan → Areas.
+**Area pages** collect everything for one area: its goals, projects, tasks and meetings in views, and its people and clients as lists at the top. The brain adds an **Area brain brief** toggle (**Brief** in a space from before 0.19.0): first its read of the area, written once a week by the weekly review (as of when, up to three highlights, one recommendation or none, what waits on you, the projects gone quiet, the next deadline, the goals, this week's clean-up), then the area's projects with their status, and its recent decisions and open questions. "Refresh this area's brief" rewrites the read now. A recommendation is only words: nothing changes until you say yes to it in your agent's chat. Open one from Plan → Areas.
 
-**Project pages** show the Brief (with the open questions and risks) and Decision log (written by the brain), then the project's tasks, meetings and people, "What came in?" (every input filed under the project), "What do we know?" (its Documents) and **Reports** (the project's reports), then your own "My notes".
+**Project pages** show the **Project brief** (**Brief** before 0.19.0; with the open questions and risks) and Decision log (written by the brain), then the project's tasks, meetings and people, "What came in?" (every input filed under the project), "What do we know?" (its Documents) and **Reports** (the project's reports), then your own "My notes".
 
 **A Domain's page** is that Domain's home ("Domain homes", next). **A Factory's page** shows its Overview (written by the brain), then "What should happen next here?", a board of your tasks for it, then your own "My notes" ("Factories", below).
 
@@ -122,7 +122,7 @@ Meeting minutes (notion/minutes-format.md; ask Notion Brain Assistant to "check 
 - **Leave one item out:** in a meeting, open **For the brain** and write `Meeting only:` at the start of its quote line (`Meeting only: [s2.i3] "…"`); in a voice note, at the start of the item. **Keep one inside an excluded subject:** write `Use in brain:` in the same place. In a meeting, never write them on a summary line: there they block the meeting, and the brain says why.
 - **Confirm:** set the meeting, the voice note or the capture to **Ready**. Until then nothing is ingested, and the brain never confirms for you. Ready confirms what you can see on the page when the next run reads it.
 - The brain keeps only the **paragraphs** of the transcript your selection includes, not the whole transcript. A paragraph shared by an included and an excluded item stays out; the agent tells you which two items collide and proposes tighter quotes.
-- **Tasks:** only your own explicit commitments become Tasks. Someone else's commitment becomes a Waiting On task only when you write `Track: Waiting On —` before that item. The same token on a question or a risk makes a Waiting On task that follows it up, with Kind Question or Risk. A vague idea ("we could…") never becomes a task.
+- **Tasks:** only your own explicit commitments become Tasks. Someone else's commitment becomes a Waiting On task only when you write `Track: Waiting On —` before that item; its **People** names that person when the name is exactly one of your People, and otherwise stays empty, which the report says. The same token on a question or a risk makes a Waiting On task that follows it up, with Kind Question or Risk. A vague idea ("we could…") never becomes a task.
 - **Questions** are only what a later meeting or document can answer. A to-do is never filed as a question (0.9.1): yours becomes a task, someone else's stays in the meeting's text. If older open questions are really to-dos, say "turn my to-do questions into tasks": the brain lists them, and on your yes turns yours into tasks and drops the others; then it offers, one at a time, to follow up each real open question as a task. An open question stays in its project's Brief; say "track the … question" to follow it up as a task (Kind Question, on the Tasks page). When that task is Done, the brain asks whether the question is answered.
 - **Quick follow-ups and Tasks:** your own actions come in two groups. **Quick follow-ups** (a link to send, a call to book) are checkboxes. Tick the follow-ups you've done before you set the meeting Ready: each one still unticked becomes a Task with the meeting's projects and no due date (with the Tasks module off, they stay on the page); tick or delete one to keep it out. The brain never ticks or edits a checkbox, never creates the same follow-up twice, and keeps a follow-up's text out of its notes. Each item under **Tasks for the brain** has a **Scope** toggle: edit Done when, Due, Project and Notes before you set the meeting Ready, and the Task is created with them.
 - **Minutes written with an earlier prompt** (before 0.14.0) are read as before: `Meeting only:` and `Use in brain:` go at the start of the item, and their quick follow-ups stay on the meeting page and never become Tasks.
@@ -195,7 +195,7 @@ Hover over a property name to see its owner. Each description starts with "Owner
 | **System** | Brain ID, Last Synced, Ingested At | Don't edit. The brain uses them to match records |
 
 **Page text:**
-- **Brief and Decision log** on project pages, and the **Brief** on area pages, are rewritten by the brain on every sync. Anything you type inside them is lost.
+- **Project brief and Decision log** on project pages, and the **Area brain brief** on area pages, are rewritten by the brain on every sync. Anything you type inside them is lost.
 - **Overview** on a Factory's page is rewritten by the brain and never read back. The rest of the row but Workflow is the brain's too: change it through the folder's link, in a session.
 - **My notes**, and everything else on a page, is yours.
 - Decisions and questions have no page of their own: they show in the project's or Area's Brief and Decision log, written by the brain. A Document's page is written by the brain too, except a promoted one ("Buttons" below): its text is yours once it's made.
@@ -308,7 +308,7 @@ Notion read live: 42 tasks, 9 projects, 6 areas.
 1. Overdue · "Send the revised quote" (task in Acme website) · due 29 Oct, 8 days late
    a) give it a new due date  b) mark it Done  c) mark it Won't Do
 2. Stalled · Acme website (project) · nothing done or mentioned for 23 days (last: meeting Acme sync, 14 Oct)
-   a) set Status to On Hold  b) add a next step  c) set Status to Done
+   a) set Status to On Hold  b) add a next step  c) set Status to Done  d) set Status to Cancelled
 …
 10. Structure · Health (area) · no Domain
    a) put it in a Domain
@@ -318,7 +318,7 @@ Notion read live: 42 tasks, 9 projects, 6 areas.
 Answer with "yes 1, 2b", a change ("1: due Friday"), "skip 4 because …", or "propose 5" to decide it later; "done" to finish.
 ```
 
-**What it checks,** with the same thresholds for everyone: a task 3 or more days past its due date (overdue) or not edited for 14 days (stalled); an Active project with nothing done or mentioned in the brain for 21 days, with no next step, or with every task done but still open; a project whose notes mostly sit in another Area; two projects that look like the same one; an Area with nothing active, or with no Domain. Tasks set to Waiting On or Someday aren't nagged about. It shows the 10 most important findings, worst first, and "more" shows the next ones.
+**What it checks,** with the same thresholds for everyone: a task 3 or more days past its due date (overdue) or not edited for 14 days (stalled); an Active project with nothing done or mentioned in the brain for 21 days, with no next step, or with every task done but still open; a project whose notes mostly sit in another Area; two projects that look like the same one; an Area with nothing active, or with no Domain; an open task, meeting, Document or Inbox item with no Area, for which it suggests an Area from its projects or related notes, or asks you which (one the brain can place by itself, because its projects share an Area, gets it at the next catch-up without a word). "place them" shows only those. Tasks set to Waiting On or Someday aren't nagged about, and a project set to Done or Cancelled is closed. It shows the 10 most important findings, worst first, and "more" shows the next ones.
 
 **It changes nothing without your yes.** You answer in the chat:
 - **"yes 1, 2b"** makes those changes now: "yes 1" is the first suggestion (a), "2b" the second. "yes to all" takes every a). When a change needs something from you (a new due date, which Domain), it asks first. You can also say the change yourself: "1: due Friday", "3: mark it Waiting On".
@@ -408,7 +408,7 @@ For you to tick
 
 **Clean-up** has two kinds of items:
 - **Already cleaned:** small, mechanical fixes the run made on its own, each in its own change you can undo: the missing half of a link the brain keeps on both sides, a link to a file that moved, a value repeated in a list, two notes that are exact copies (never two people or two organizations with one name), and a draft nobody reviewed or linked in 60 days, archived (nothing is deleted). "Don't clean up on your own" turns this off: these then come as items to tick.
-- **For you to tick:** at most **10** changes the brain isn't sure enough to make alone: a fact that looks out of date, a rule worth adding to a project, two notes that look like duplicates, a project in the wrong Area. Each has the brain's recommendation, a **Show the change** toggle with the before and after, and a **Your note:** line.
+- **For you to tick:** at most **10** changes the brain isn't sure enough to make alone: a fact that looks out of date, a rule worth adding to a project, two notes that look like duplicates, a project in the wrong Area, a row with no Area put in the one Area its projects or related notes point to. Rows with no Area and no one Area to suggest are counted on a **Needs a place** line: say "place them" to your agent. Each has the brain's recommendation, a **Show the change** toggle with the before and after, and a **Your note:** line.
 
 **You decide in the row: tick, then set it Ready.** Tick each Action and clean-up item you agree with, then set the row's Brain Status to **Ready**. The next catch-up (yours, or a scheduled one) applies the ticks. Before it applies one, it checks that nothing it touches changed since the review; if something did, it doesn't apply it and tells you. An item you leave unticked is declined for now and comes back only when something new supports it. To undo something the run cleaned, tick its `U` line before setting Ready, or say "undo clean-up U1" to your agent.
 - **To change an item first,** write on its **Your note:** line ("call the task 'Outline the talk'", "only if the client signs"). That item then waits for a catch-up in Claude Code or Codex, which shows you how it reads your note and asks before applying it. A scheduled run never acts on what you wrote.
@@ -539,7 +539,7 @@ The style covers what the agent says to you in its own words. Reports and summar
 Your agent knows how your work is organised from the start of every session. Your brain's `AGENTS.md` (the instructions every agent reads) has a section **Your structure**: your Domains, the Areas in each, and the active Projects in each, with their ids.
 
 - **You don't edit it.** The brain rewrites it after every change, so a new Area, a renamed Project or one you archive shows up there at the next run. Anything typed inside it is lost; your own rules go under **My rules**.
-- **Only active Projects are listed.** A Project you set to Planned, On Hold or Done, or archive, leaves the list; one just created and not yet synced is in it. An Area with no Domain is under **No domain**, and a Project with no Area under **No area**.
+- **Only active Projects are listed.** A Project you set to Planned, On Hold, Done or Cancelled, or archive, leaves the list; one just created and not yet synced is in it. An Area with no Domain is under **No domain**, and a Project with no Area under **No area**.
 - **It doesn't let the agent invent structure.** The agent uses it to place what it writes. It creates a Domain, Area or Project only when you ask, or say yes to its suggestion.
 - **To change your structure,** say it to your agent ("add an Area for hiring under the studio") or change it in Notion; the list follows.
 
@@ -581,6 +581,8 @@ Run these in Claude Code or Codex, from your brain's folder.
 | Track a folder's work in Notion | "connect this work to Notion" (new work), "adopt this project" (a project with a plan or issues already), from the folder of the work; "move this work to its Factory" |
 | Work on it | "let's work on the next task", "publish the plan", "keep this one local", "end the workflow" |
 | See what's overdue, stalled, missing a next step or misplaced, and decide what to do | "review my projects", "what's stalled in Clients?", then "yes 1, 2b", "propose 5", "skip 4 because …", "done" (or `claude --agent ultimate-assistant`) |
+| Put the rows that have no Area in one | "place them" (or "review my projects"), then "yes 1", "2: put it in Clients" |
+| Get a fresh read of an Area at the top of its brief | "refresh this area's brief", "refresh the brief of Clients" |
 | Get what's on your mind into tasks, projects and captures | tell Ultimate Assistant in a few sentences, then "yes to all" |
 | Find contradictions, out-of-date facts, duplicate notes and recurring themes, and decide what to do | "tidy the brain", "any duplicates?", then "yes 2", "1a", "later 4", "skip 5 because …", "done" |
 | Get one short review of your week, with Actions and a clean-up to tick | "weekly review"; "weekly review more" for the rest; "weekly review corrections"; "undo clean-up U1"; "review my week every Monday", "stop the weekly review"; "don't clean up on your own" |
