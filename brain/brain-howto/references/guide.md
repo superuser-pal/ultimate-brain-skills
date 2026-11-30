@@ -13,7 +13,7 @@ You never edit the Markdown by hand. You work in Notion and talk to your agent.
 
 | Module | Adds | On for a new brain |
 |---|---|---|
-| **Domains** | Group Areas by work or life context; each Domain's page is that Domain's home, and Home opens with one card per Domain ("Domain homes", below) | no |
+| **Domains** | Group Areas by work or life context; each Domain's page is that Domain's home, and Home's Domains callout links each one ("Domain homes", below) | no |
 | **Orgs** | Client and partner organizations | yes |
 | **Documents** | A document, or part of one, kept as a page you can read, and what the brain learned (ideas, methods, definitions) | no |
 | **Reports** | Ask the brain in the Inbox, and get a report in Documents you can refresh (needs Documents) | no |
@@ -33,17 +33,17 @@ The navigation on the left of every page lists the Spaces. Each one has tabs tha
 
 | Space | Use it to | Tabs |
 |---|---|---|
-| **Home** | Start your day | Buttons (Quick capture, Ask the brain, New meeting, New project, New task) · "What's on today?" (Areas: one line per area, like "Agency · 4 to review · 1 meeting", or "all clear"; Tasks; Meetings; Projects; Inbox: captures New or Ready; with Domains on, a Domains tab with one card per Domain takes the place of Areas and Projects) · "Needs you": minutes to review · "What did the brain take in?" (Came in, Meetings) |
+| **Home** | Start your day | Left: the **Domains** callout, a link to each Domain, with Domains on · **Needs you** (To review: minutes to check) · **Needs a place** (open rows with no Area: Tasks, Meetings, Inbox, Documents, Projects, Goals). Right: the buttons (Quick capture, Ask the brain, New meeting, New project, New task) and **Inbox** (captures New or Ready, oldest first). Below, the tabs: **Areas** (one line per area, like "Agency · 4 to review · 1 meeting", or "all clear", then what is due) · **Projects** · **Tasks** · **Documents** · **Calendar**. Last, **Taken in**, collapsed (Came in, Meetings) |
 | **Tasks** | Do the work | Today · Upcoming · No date · Waiting On · Someday · Questions · Risks · Done |
 | **Meetings** | Prepare meetings and get minutes into the brain | Upcoming · To review · Ready for the brain · Ingested this week · Calendar |
 | **Projects** | Keep projects moving | Active · By area · Deadlines · Gone quiet · Factories (where is work being built?) |
 | **Plan** | Check that your work serves your goals | Goals · Key results · Areas · Projects by goal |
-| **Knowledge** | Find what the brain knows, and everything that came in | Documents · People · Orgs · Inbox (What came in?: everything ingested, with what it produced; the captures still waiting are in Home's Inbox tab) |
+| **Knowledge** | Find what the brain knows, and everything that came in | Documents · People · Orgs · Inbox (What came in?: everything ingested, with what it produced; the captures still waiting are in Home's Inbox list) |
 | **Archive** (linked from System) | Find finished and archived records | One tab per database |
 
-**Area pages** collect everything for one area: its goals, projects, tasks and meetings in views, and its people and clients as lists at the top. The brain adds an **Area brain brief** toggle (**Brief** in a space from before 0.19.0): first its read of the area, written once a week by the weekly review (as of when, up to three highlights, one recommendation or none, what waits on you, the projects gone quiet, the next deadline, the goals, this week's clean-up), then the area's projects with their status, and its recent decisions and open questions. "Refresh this area's brief" rewrites the read now. A recommendation is only words: nothing changes until you say yes to it in your agent's chat. Open one from Plan → Areas.
+**Area pages** (0.19.0) show At a glance at the top, then tabs: **Projects**, **Goals**, **Tasks**, **Meetings**, **Documents** (reports left out) and **Factories**. Last, the brain adds an **Area brain brief** toggle (**Brief** in a space from before 0.19.0): first its read of the area, written once a week by the weekly review (as of when, up to three highlights, one recommendation or none, what waits on you, the projects gone quiet, the next deadline, the goals, this week's clean-up), then the area's projects with their status, and its recent decisions and open questions. "Refresh this area's brief" rewrites the read now. A recommendation is only words: nothing changes until you say yes to it in your agent's chat. Open one from Home's Areas tab or Plan → Areas.
 
-**Project pages** show the **Project brief** (**Brief** before 0.19.0; with the open questions and risks) and Decision log (written by the brain), then the project's tasks, meetings and people, "What came in?" (every input filed under the project), "What do we know?" (its Documents) and **Reports** (the project's reports), then your own "My notes".
+**Project pages** (0.19.0) open with tabs: **Inbox** (every input filed under the project), **Tasks**, **Meetings**, **People** and **Documents** (its Documents, reports left out). Below them the brain's two toggles, the **Project brief** (with the open questions and risks) and the **Decision log**. The brain writes only inside its toggles: anything else you write on the page is yours. A project page from before 0.19.0 keeps its old body: a **Brief** toggle, question headings and your "My notes". A report is in Knowledge → Documents, "Which reports do I have?".
 
 **A Domain's page** is that Domain's home ("Domain homes", next). **A Factory's page** shows its Overview (written by the brain), then "What should happen next here?", a board of your tasks for it, then your own "My notes" ("Factories", below).
 
@@ -57,21 +57,20 @@ With the **Domains** module on, each Domain's page is that Domain's home: everyt
 
 | On the page | What it lists |
 |---|---|
-| **What needs me here?** | Today (tasks due today or earlier) · Meetings to review · Inbox (New or Ready) |
-| **How are my areas?** | This Domain's areas, each with its counts |
-| **What's on my plate here?** | Your To Do and Doing tasks: Due · Upcoming · No date (by project) |
-| **What's active here?** | Active and Planned projects |
-| **What am I working toward here?** | Active goals, by deadline |
-| **Where is work being built?** | Factories |
-| **Which meetings?** | Upcoming · Past |
-| **What do we know?** | Documents, reports left out |
-| **My notes** | Yours |
+| **Areas** | A gallery of this Domain's areas, each card with its At a glance ("all clear", "1 due") |
+| **Projects** (tab) | Planned, Active and On Hold projects |
+| **Goals** (tab) | Not Started and Active goals, by deadline |
+| **Tasks** (tab) | Your open tasks, by due date |
+| **Meetings** (tab) | The past month's meetings and the ones coming up |
+| **Factories** (tab) | Factories not archived |
+| **Documents** (tab) | Documents, reports left out |
+| **Archive** (tab) | Closed projects, closed goals, archived factories |
 
-The Brief, What came in and Reports stay on each Area's page.
+What needs you today stays on Home. The Area brain brief stays on each Area's page; what came in is on each project's Inbox tab and in Knowledge, and reports are in Knowledge.
 
-**Example.** Your Domain *Studio* holds the Area *Clients*. A task in *Clients* due today is under Today on Studio's home, and in Home's Tasks tab with the tasks of your other Domains.
+**Example.** Your Domain *Studio* holds the Area *Clients*. A task in *Clients* is in the Tasks tab of Studio's home, and when it is due today, in Home's Tasks tab with the tasks of your other Domains.
 
-**What is on it:** a row whose Area has that Domain. A row with no Area, or whose Area has no Domain, is on no Domain's home. A meeting or a capture the brain hasn't taken in has only the Area you set. A Waiting On or Someday task shows there only when it is due today or earlier.
+**What is on it:** a row whose Area has that Domain. A row with no Area, or whose Area has no Domain, is on no Domain's home. A meeting or a capture the brain hasn't taken in has only the Area you set.
 
 **A task's Area.** Tasks, Inbox rows and goals show their Domain from their Area; you never edit it. The brain fills a task's empty Area when it creates the task, and at each catch-up that publishes, for your unfinished tasks:
 - from the task's **Project**. When its projects are in different Areas, it stays empty and the report names the task;
@@ -81,7 +80,7 @@ It never changes an Area you set, it asks nothing, and the report says `Areas se
 
 **Adding a row.** A row added in a list of a Domain's home has no Area, so it leaves that list. Open the Area instead, add it there, and look at its **Area**: set it if it is empty.
 
-**Home with Domains on.** Its first tab is **Domains**, one card per Domain, and under the cards "Which areas have no domain?". A card opens that Domain's home. Your active projects are on the Domain homes and in the Projects Space. Today's tasks, today's meetings and the Inbox stay on Home, every Domain together. In a duplicate of the template, Home has the tabs of both cases: with Domains on, delete the tabs Areas and Projects; with Domains off, ignore or delete Domains. With Domains off, nothing else changes.
+**Home with Domains on.** Home has one layout with Domains on or off (0.19.0). With Domains on, its left column starts with a **Domains** callout, a link to each Domain's home; you add each link by hand, since the brain never writes Home. In a duplicate of the template, replace the callout's Example link with your Domains; with Domains off, delete the callout. The areas with no Domain are in Plan → Areas. Today's tasks, the meetings and the Inbox stay on Home, every Domain together.
 
 ---
 
@@ -265,14 +264,14 @@ Meetings have Check minutes and captures have Tidy capture. A document (a file, 
 
 | You want to add | Do this |
 |---|---|
-| A quick thought, link or idea | **Quick capture** on Home. It lands in the Inbox (Home → What's on today? → Inbox) as **Ready**. Set its **Project** if you know it, so the agent doesn't ask. A row you create by hand starts as **New**: set it to Ready when it's ready. Then "catch up" (or "process my inbox") |
+| A quick thought, link or idea | **Quick capture** on Home. It lands in the Inbox (Home's Inbox list) as **Ready**. Set its **Project** if you know it, so the agent doesn't ask. A row you create by hand starts as **New**: set it to Ready when it's ready. Then "catch up" (or "process my inbox") |
 | A meeting | **New meeting** on Home, or let Notion AI create it when it starts taking notes |
 | A project, area, goal, person or org | Create the row in Notion (**New project** on Home for projects). The next sync imports it into the brain. Or ask the agent for a new project: it writes the note and the publish creates the page from the Projects template |
 | A document (PDF, Word, PowerPoint, Excel, saved HTML page, image) | Put it in your drop folder and tell your agent "process my drop folder". It lists the files and asks once which to take, and, with Documents on, whether to **keep each as a document**: "no" (the default: the brain only reads it), "all", or "only the requirements" (only that part goes in, after you check it: "Changing a document before it goes in"). A new version of a document later proposes only the lines that changed. Then, each ingested file moves to `processed/` inside the folder, so what's left at the top is what the brain hasn't read yet. Or name one file: "ingest this PDF: ~/Documents/brain-dropbox/proposal.pdf". Word, PowerPoint, Excel and HTML files need MarkItDown installed once: `pipx install 'markitdown[all]'` |
 | A web page | Give your agent the link: "ingest this page: https://…". For a page behind a login, save it as a PDF in your drop folder instead |
 | A file from your phone | Attach it to a **Quick capture** (or to the meeting page), with Project set if you know it. To keep the file itself as a Document, click **Keep as document** (and write in **Only keep** if you want just a part: that part comes back as a changed version for you to check first). The row is Ready; the next catch-up reads the file with the row. Files on project and area pages are not read |
 | A repo's knowledge (decisions, docs, changelog) | "link the repo at ~/code/acme-api". The agent proposes a link kit (what to read and never read, where the repo's tasks live, its Area and Projects) and writes it into the repo only after your yes ("Projects in other folders" below); the same message can show it in Notion as a Factory and connect its work. Each catch-up then reads the files changed since the last one; the first time, it asks which to take. Apart from the kit, the brain never writes to the repo |
-| A question for a full report | **Ask the brain** on Home: type the question as the Name ("Where do we stand with the Acme launch?"). The next catch-up answers with a report in **Documents**, linked from yours, and on the project's or area's page under **Reports**. To bring it up to date later, click **Refresh report** on it ("Correcting what came in"). Needs the Reports module (and Documents) |
+| A question for a full report | **Ask the brain** on Home: type the question as the Name ("Where do we stand with the Acme launch?"). The next catch-up answers with a report in **Documents**, linked from yours, and in Knowledge → Documents, "Which reports do I have?". To bring it up to date later, click **Refresh report** on it ("Correcting what came in"). Needs the Reports module (and Documents) |
 | An email, chat thread or note | Paste it into a **Quick capture** (keep who sent it and when). For a thread, set the row to **New** (Quick capture makes it Ready, and Clean email works only on a New capture, since the brain may already be taking a Ready one in), then ask Notion Brain Assistant to **Run Clean email** on the page: Notion Brain Assistant gives each message a heading with names and date ("Tomás Vidal → Lucía Fernández · 3 Dec 2026"), its own text word for word below it, and a divider before the next, newest first. It drops addresses, signatures, disclaimers, quoted copies and Teams, Zoom or Meet blocks, and rewrites the page right away (the page history keeps the original), asking first only when something is truly unclear. Then set the row to **Ready** and "catch up". Or paste it straight to your agent: "ingest this email" |
 | Work you want done in a linked or connected folder | Add a **Task** and set its **Factory** ("Factories" below) |
 | A task | Add it in Tasks. Action items from meetings, and your own from documents, emails and captures, are created for you |
@@ -600,7 +599,7 @@ Run these in Claude Code or Codex, from your brain's folder.
 |---|---|---|
 | A meeting wasn't ingested | It is still New or Skipped, or no ingest has run since you set it | Set it to **Ready**, then "ingest my reviewed meetings" |
 | A meeting you created for next week sits in Upcoming | Future meetings stay out of the review queue | Nothing; it moves to To review after its date |
-| Text you typed in a project's Brief disappeared | The brain rewrites Brief and Decision log on every sync | Put your notes in **My notes** |
+| Text you typed in a project's Project brief disappeared | The brain rewrites the Project brief and Decision log on every sync | Put your notes on the page outside those toggles (in a page from before 0.19.0, in **My notes**) |
 | Tidy capture, Write up or Refresh report does nothing | The button isn't sending to your own Notion Brain Assistant | In the button's settings, select your Notion Brain Assistant in **Send message to** and keep its message (First things first), then "check Notion Brain Assistant again" |
 | A task isn't on its Domain's home | It has no Area, or its Area has no Domain; or it is Waiting On or Someday and not due | Give it a Project or a Factory, then "catch up"; or set its Area |
 | A task's Area stays empty after a catch-up | Its projects are in different Areas (the report names it), it has neither a Project nor a Factory, it is Done or Won't Do, or the catch-up didn't publish | Set its Area in Notion |
@@ -621,7 +620,7 @@ Run these in Claude Code or Codex, from your brain's folder.
 | A question's task is Done but the question is still open | The agent asks first whether it is answered | "what needs my decision" |
 | A capture wasn't taken in | It is still **New**: the brain takes in only Ready rows | Set it to **Ready**, then "catch up" |
 | You fixed the minutes after the ingest, and nothing changed | The meeting is still Done | Set it back to **Ready**, then "catch up" |
-| You want to see what the brain made from a document | Every input has a row in Knowledge → Inbox → What came in?, and on its project's page | Open the row: the body has the digest, and Documents and People list what it produced; its decisions and questions show in the project's Brief |
+| You want to see what the brain made from a document | Every input has a row in Knowledge → Inbox → What came in?, and in its project's Inbox tab | Open the row: the body has the digest, and Documents and People list what it produced; its decisions and questions show in the project's Brief |
 | A Brief says nothing is accepted yet | Its notes are still Draft | "what needs my decision" |
 | A document's row shows only the digest | Inbox rows get a digest; the whole text lives in a Document | Click **Keep as document** on the row, then "catch up" |
 | A changed version (Kind Changed) is still New | It waits for your check | Check its text, then say "go", or set it **Ready** for the next catch-up |
