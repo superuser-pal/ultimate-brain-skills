@@ -29,11 +29,11 @@ After each change, confirm it in one line, quoting values as written: `1: due da
 | `move_project` | the project's `area` | brain | `set_field`, `field: area` |
 | `set_area_domain` | the Area's `domain` | brain | `set_field`, `field: domain` |
 | `move_note` | the `area` of a decision, question, Document or source | brain | `set_field`, `field: area`, one per note ("Moving notes to another Area" below) |
-| `place_note` | the `area` of a meeting, Document or source that has none | brain | `set_field`, `field: area`, `target` = `subject.id` ("A row with no Area" below) |
+| `place_note` | the `area` of a meeting, Document or source that has none | brain | `set_field` ("A row with no Area" below) |
 | `merge_projects` | the duplicate folded into the survivor | brain | `merge`: `target` = `value.target` (the duplicate), `merge_into` = `value.merge_into` (the survivor) |
 | `add_task` | a new Task | Notion | none: placed like a ramble's task (ramble.md), with the project of `value.project` |
 
-**Cancelled** closes a project without finishing it, as Done closes a finished one. It is never the recommended change, and the brain never sets it on its own: only after the user's yes, as `set_project_status` `Cancelled`, when the user picks it ("2d") or says it ("3: cancel it", "Acme is cancelled"). A Projects database without the option (it isn't in the snapshot's `project_statuses`) can't take it: say so, and name the Notion migration 0032 that adds it (brain-notion-change).
+**Cancelled** closes a project without finishing it, as Done closes a finished one. It is never the recommended change, and the brain never sets it on its own: only as the user's answer to a numbered finding, as `set_project_status` `Cancelled`, when the user picks it ("2d") or says it on that finding ("3: cancel it"). A ramble never sets it. A Projects database without the option (it isn't in the snapshot's `project_statuses`) can't take it: say so, and name the Notion migration 0032 that adds it (brain-notion-change).
 
 ## A yes: apply it now
 
