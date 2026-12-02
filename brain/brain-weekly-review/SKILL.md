@@ -85,12 +85,12 @@ The prompt the schedule runs, or the user by hand. Nobody is there: ask nothing,
 - a step that fails is a failure: name it in `failures` and go on with the next step, except a lint error in a file this run wrote, which stops the run before its commit;
 - the output is the three lines above.
 
-**It always goes on to step 10.** Once `plan` says the week isn't quiet, the run does every step to step 10, its last; only a lint error in a file it wrote stops it, before its commit. A judgment it can't make is left for the user with its reason, and never ends the run:
+**It always goes on to step 10.** Once `plan` says the week isn't quiet, the run does every step to step 10, its last; only a lint error in a file it wrote stops it, before its commit. Step 10 publishes only as "Publishing" says: under `publish: ask`, or when step 2's Notion read failed, an unattended run publishes nothing (spec/weekly-review.md §9.3), and still pushes and removes its attempt marker. A judgment it can't make is left for the user with its reason, and never ends the run:
 - a correction target it can't settle is `uncertain`, and the report names it as needing clarification (judging.md §1);
 - a cluster or target the budget didn't reach is left out of `judged`: the CLI carries it to next week, and the report's second line says the run was partial (step 6);
 - a project whose next step it can't cite stays in Focus first (judging.md §3).
 
-What `select` returns goes in the row as it is: an item whose recommendation or project you doubt is still the user's to tick, never a reason to stop or to drop it. Judging is this run's own step 6: never end with work left for another run ("run it again", "findings still to be judged").
+What `select` returns goes in the row as it is: an item whose recommendation or project you doubt is still the user's to tick, never a reason to stop or to drop it. Judging is this run's own step 6: never end with a judgment you could make left for another run ("run it again", "findings still to be judged").
 
 The clean-up of step 5a runs unattended as attended: it is the user's standing choice (`settings.cleanup.auto`), and each item has its undo.
 
