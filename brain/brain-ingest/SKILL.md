@@ -16,7 +16,17 @@ The rules in the brain's AGENTS.md apply throughout (if the brain has none, they
 Three kinds of reading, kept apart (spec/eligibility.md §7, §10):
 - **The new input** (the minutes, a file, a URL, pasted text, a capture, an attachment, a linked repo's changed files, and `source extract-plan` and `source diff` on it) is read directly: it is not in the brain yet.
 - **What the brain already holds** (notes, meetings, sources, Documents) is read only through the CLI: find notes with `brain query --candidates "<words>" --json`, read them with `brain query --read <id>,<id> --json` (up to 20 ids a call). The brain's files also hold statements the user excluded, and only these commands leave them out. Never open, grep, list or `cat` a note file under the brain to match, compare, check a duplicate or write a proposal, and never use what a file read that way says.
-- **Administrative lookups** find where something is, never what it says: a source by its `source_key`, `extract_of`, `replaces` or file hash, a meeting by its Notion page id in `brain index --json`. They give an id or a path. What that note says is read with `brain query --read`.
+- **Administrative lookups** find where something is, never what it says, and they go through the CLI too: never `grep`, `rg`, `ls`, `find`, `head`, `sed` or `cat` a note's or a source's file, or the folders that hold them (`sources/`, `knowledge/`, `meetings/`, `projects/` and the rest), not even for an id, a page id or a `¶`. They give ids and fields. What that note says is read with `brain query --read`.
+
+  | You need | Run |
+  |---|---|
+  | The note or source of a Notion page: a meeting already ingested, an Inbox row taken in before, a checked row's original, the first read of a selected page | `brain index --json`: the `notes` whose `notion` is the page id, and the sources whose `fields.source_key` is `notion:<page id>` (an extract's key is that too). Compare ids without dashes and case |
+  | A file the brain already has | the same listing: a source whose `fields.source_key` is `file:sha256:<hash>`. `brain note new --dry-run` skips it too (`DUPLICATE_SOURCE`) |
+  | The latest version of an input, for `replaces` or `--previous` | its sources from the rows above (every version keeps its first version's key), read with one `brain query --read <id>,<id>`: each one's `frontmatter.replaces`. The latest is the one no other names; a version the read withholds is an older one. The CLI refuses a wrong pick (`NOT_LATEST`; `INPUT_INVALID` when another source already replaces it) |
+  | A source's `kind`, `file_name`, `attached_to`, `checked_from` or `task_items` | `brain query --read <src-id>`: its `frontmatter` |
+  | The passage ids a change cites | for an extract, `extract-plan`'s `passages` before it is written, then `frontmatter.passages` from `brain query --read <src-id>` (`<src-id>#¶<n>:<hash>`). A source `brain note new` writes (a document, a capture, a checked row, minutes stored whole) has no paragraph ids: cite its `src-` id ([references/cli-inputs.md](references/cli-inputs.md) §3) |
+
+  When none of these gives what you need, never look in the files: leave it out and name it under Check.
 
 What `--read` returns is all there is. A note with `status: "withheld"` is not loaded, compared or matched against, and nothing stands in for it (no file, listing, view or Notion page). A note in its **awaiting-cleanup form** (`title` and `path` `null`, a `cite` label; part of it is excluded) is compared only on the lines and facts it returns. A summary or listing (`brain index --json`, `brain status`) is never a note's content.
 

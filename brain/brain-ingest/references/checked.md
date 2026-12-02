@@ -45,7 +45,7 @@ One turn, nothing taken in. The preview before the write names the changes; the 
 
 A checked row is an Inbox row with **Changed from** set and no Brain ID. Changed from is the one marker: Kind Changed set or removed by hand doesn't change what a row is. Query the Inbox for rows with Changed from not empty and Brain ID empty. Those with Brain Status New wait for the user's check; those set Ready are inputs.
 
-**Its original:** the source whose `notion` is the row's Changed from page, an administrative lookup (`grep -rlE "^notion: <page id>$" <brain>/sources/`; it gives an id, nothing more). When What changed starts with `File: <name>`, the original is the source with that `file_name` whose `attached_to` is that source. No source, or more than one: `CHECKED_FROM_UNKNOWN`. In a session, ask which original it is; a catch-up without the user skips the row and names it under Needs you.
+**Its original:** the source whose `notion` is the row's Changed from page, an administrative lookup through the CLI: in `brain index --json`, the `notes` entry of type `source` whose `notion` is that page id (ids compared without dashes and case; SKILL.md, "Administrative lookups"). It gives an id, nothing more: never grep or open the brain's files for it. When What changed starts with `File: <name>`, the original is the source with that `file_name` whose `attached_to` is that source: find the candidates with `brain query --candidates "<name>" --types source` and read them with `brain query --read`, whose `frontmatter` holds both fields. No source, or more than one: `CHECKED_FROM_UNKNOWN`. In a session, ask which original it is; a catch-up without the user skips the row and names it under Needs you.
 
 ## Taking it in: "go", or Ready
 
