@@ -66,6 +66,9 @@ Ask for it explicitly rather than waiting for it to accumulate. `/grill-with-doc
 **Can I keep the domain model and use my own ADR format?**
 Not cleanly today. The glossary half and the ADR half ship in one skill, so a team with an established ADR convention (different template, different location, different naming) gets instructions that conflict with its house style. The current options are to copy the skill locally and edit it, or to override the ADR conventions in your repo's own agent docs. Splitting the two apart is [an open request](https://github.com/mattpocock/skills/issues/557).
 
+**What happens to an old ADR when the decision changes?**
+It gets deleted, not marked superseded. The code is the source of truth for what the app does, and an ADR only adds why. When the code moves on, the skill writes a new ADR for the new decision, lists the old approach under its Considered Options with the reason it was dropped, and deletes the old file. Git keeps the history. The same goes for any ADR that no longer clears the bar. Earlier versions kept a `superseded by ADR-NNNN` status in the old file instead, so ADRs carrying that status come from the previous convention.
+
 **Does a glossary actually earn its keep? It is one more artifact to review, and it can go stale.**
 Sometimes it does not. DDD gets less useful the closer it gets to the implementation. The payoff is upstream, in naming and concept alignment, not in aggregates and layer ceremony. Synonym control matters at naming boundaries: module names, table names, status enums, issue titles, CLI commands. It matters much less in ordinary prose. There is also an objection that domain terms compress communication *between humans* who already share them, and that an agent responds the same way to the plain-English description. On that reading, the glossary's value is keeping you and your reviewers aligned with what the agent is doing, not making the agent better. On a one-day build, skip it. And an unreviewed, agent-authored glossary is worse than none: it fills with confident claims that later sessions treat as true.
 
@@ -77,7 +80,7 @@ No, and there is no plan for a skill that does. A domain language you do not und
 - It stops you mid-sentence to ask which of two things you meant, instead of picking one and moving on.
 - `GLOSSARY.md` changes **during** the conversation, not in a burst at the end.
 - It refuses to write an ADR for something you could undo tomorrow, and says which of the three tests failed.
-- New entries define what a thing *is* in one or two sentences and name the words you are giving up under `_Avoid_`.
+- New entries define what a thing *is* in one or two sentences, bold any other glossary term they mention, and name the words you are giving up under `_Avoid_`.
 - It quotes your code back at you when your code and your sentence disagree.
 - `GLOSSARY.md` gets shorter as often as it gets longer.
 
