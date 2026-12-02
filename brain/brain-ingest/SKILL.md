@@ -57,7 +57,7 @@ When a meeting's summary or a capture has subjects and item ids (escaped or not,
 
 ## A changed document, checked before it goes in (decision 0098 §4 to §7)
 
-When the user wants a document changed before it goes in, or Keep as document has Only keep filled, take nothing in: follow [references/checked.md](references/checked.md).
+When the user wants a document changed before it goes in, or Keep as document has Only keep filled on a file, take nothing in: follow [references/checked.md](references/checked.md). A capture with no file and Only keep filled is not one: it is kept whole. A checked row set Ready is taken in by checked.md too, and each value it changes that the brain holds is a question (checked.md, "A value the row changes is asked").
 
 ## Keep a task as a document (decision 0100)
 
