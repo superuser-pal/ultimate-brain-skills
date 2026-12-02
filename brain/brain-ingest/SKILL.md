@@ -40,6 +40,12 @@ What `--read` returns is all there is. A note with `status: "withheld"` is not l
 - **Markdown-only mode:** the user gives a minutes file (or pastes the text) plus the meeting's title, date and, if known, project. Skip every step marked *(Notion)*. Use this mode when Notion is not configured or the user asks for it.
 - **Other sources:** a document file, the drop folder, a pasted email, chat thread or note, the Inbox, a file attached in Notion, or a linked repo's changed files. Follow [references/sources.md](references/sources.md) instead of the procedure below; it says which of these steps still apply. To link a repo ("link the repo at <path>"), use the brain-repos skill.
 
+## Without the user: one blocked input never holds back the others (spec/cli.md §6.1)
+
+A run nobody answers (the user says "ask me nothing" or "unattended", or brain-catch-up's unattended run) takes each input on its own, start to finish (source, notes, proposals, its commit), before the next one. An input that would need the user is **skipped**: it stays Ready (a file stays in the queue), and the report names it under Needs you with its reason in one line ("*Kessel rate call*: s1.i1 shares a transcript paragraph with a Meeting only subject"). It needs the user when it has a pre-check question (step 3), a stop condition (end of this file), a selection blocker ([references/selection.md](references/selection.md) §3), a likely new version, a checked row whose original can't be found, or a page edited less than 2 minutes ago (`TOO_FRESH`). **Every other input is ingested** as attended, except that nothing is asked: its notes `draft`, its parts and questions pending for the next session ([references/parts.md](references/parts.md), "Unattended"). A blocker in one input is never a reason to stop, to ingest nothing, or to leave a clean input for "the next run". The run ends only when each input it was given is ingested or named as skipped, then publishes, commits and reports once.
+
+These are not blockers: a row with its Project or Area set, even when its text covers several subjects (each subject is its own part); a capture with no file and Only keep filled (it is kept whole, [references/checked.md](references/checked.md), "What it applies to"); a Keep as document row with Only keep filled on a file under `settings.publish: auto` (its checked row is written, checked.md "Unattended"); a capture that repeats a source (its row is set Done, references/sources.md step 3).
+
 ## Selected input (decision 0055)
 
 When a meeting's summary or a capture has subjects and item ids (escaped or not, references/selection.md), or a **For the brain** toggle (lean minutes, decision 0079), the user decides what enters the brain: read [references/selection.md](references/selection.md) before step 2. It replaces the source snapshot of step 3 with an **extract** (only the selected paragraphs, written by `brain source extract`), gates every input on its confirmation, and sets the rules for Tasks (yours by default, Waiting On only when the item says `Track: Waiting On —`, and in lean minutes one Task for each quick follow-up left unticked). A summary with no ids and no For the brain toggle is ingested whole by the procedure below, unchanged.
@@ -155,7 +161,7 @@ A meeting's Tasks are created once, by its ingest, from the meeting's own items 
 
 ## Stop conditions
 
-Stop and ask the user instead of guessing when:
+Without the user, a stop below stops that input alone: skip it, name it with its reason, and go on with the next ("Without the user" above). Stop and ask the user instead of guessing when:
 - **an attendee matches two people;**
 - **an attendee has the same name as a known person but a different organization or role** ("Carlos Ruiz (Northwind, CTO)" when the brain's Carlos Ruiz is at Acme). It may be a new person or a job change; ask which;
 - **the project is ambiguous:** the minutes could belong to two known projects and the meeting has no Project set. When the meeting simply has no project, link it to its area only and go on; if the Area is empty too, ask which area. Never invent a project: if one seems missing, ask, and on a yes write its note so the publish creates its page from the Projects template (decision 0068), as in references/sources.md "Pre-check";
