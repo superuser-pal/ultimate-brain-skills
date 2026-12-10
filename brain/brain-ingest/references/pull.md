@@ -1,6 +1,6 @@
 # Labelled mail from Gmail, and the rows you mark in your databases
 
-What the user tags in Gmail comes in as a source, like any input: "bring in my emails labelled For the brain", "pull my labelled mail". The contract is spec/capture-and-review.md §14.3 to §14.8, the command spec/cli.md §5.46 (`brain pull`). The marked rows of a connected Notion database take the same way, with the differences at the end of this page.
+What the user tags in Gmail comes in as a source, like any input: "bring in my emails labelled For the brain", "pull my tagged mail". The contract is spec/capture-and-review.md §14.3 to §14.8, the command spec/cli.md §5.46 (`brain pull`). The marked rows of a connected Notion database take the same way, with the differences at the end of this page.
 
 **Gmail is read in a session only:** at a catch-up when the rule says `catch-up`, or when the user asks. A run without the user never opens it.
 
@@ -22,7 +22,7 @@ What the user tags in Gmail comes in as a source, like any input: "bring in my e
    ```
    `when` is `catch-up` or `asked`. Commit `_connected/gmail.json`, `brain.json` and `log/<YYYY-MM>.md`: `pull: Gmail rule`.
 3. **A change** ("never anything from HR") is shown and written the same way. A changed tag starts the tag check over.
-4. **"Stop pulling my mail":** `brain switch off gmail`. The rule stays. **"Forget the Gmail rule":** `brain pull rule gmail --remove`. The switch stays as it is. Commit either one. What already came in stays.
+4. **"Stop pulling Gmail":** `brain switch off gmail`. The rule stays. **"Forget the Gmail rule":** `brain pull rule gmail --remove`. The switch stays as it is. Commit either one. What already came in stays.
 
 ## The pull, in this order
 

@@ -2,7 +2,7 @@
 
 A database of the user's own (clients, a reading list) is **known** to the brain: listed in `brain.json` `databases`, placed under an Area or a Project, and read only when it is connected and switched on. It is never copied. The contract is spec/capture-and-review.md §14.9, the command spec/cli.md §5.47 (`brain database`). Only that command writes the list: `config set` refuses it.
 
-Read "The smallest structure first" when the user asks for a database, a tracker or a space. Go to "Connect it" for a database that exists.
+Read "The smallest structure first" when the user asks for a database, a tracker or a space. For a database that exists, go to "Connect it".
 
 ## The smallest structure first (decision 0138 §1)
 
@@ -39,13 +39,13 @@ For a database you just made, or one of the user's that you first meet in a sess
 
 | Answer | Do |
 |---|---|
-| Connect | "Connect it", below. One that isn't registered is first added with its `--id` |
+| Connect | the next section. One that isn't registered is first added with its `--id` |
 | Known only, or no | not registered: `brain database add <name> … --id <id> --offered`. Registered: nothing more, it is known already (`brain database known <name>` for one that was connected) |
 | Ignore | `brain database ignore <name>`. Not registered: add `--app notion --id <id> --title "<title>"` |
 
 After known or ignore, run `brain switch off database:<name>`. Commit `brain.json` and run `brain index`. An entry with `offered` is never offered again, and a run without the user never offers. When the user wants an ignored database after all, run `add` with the same name and id and its Area, purpose and write setting, then connect it. A database the user made elsewhere keeps its place.
 
-## Connect it
+## Connect it: "connect my Reading list database"
 
 1. **Which mode?** **Source:** the rows the user marks come in, each part with their yes. **Reference:** read live when they ask, and nothing is kept.
 2. **Map it,** once, from the data source's properties: `title` (required), and those of `status`, `due`, `project`, `area` and `owner` it has. Source mode also needs `tag`, the mark: a **For the brain** checkbox. When the database has none, offer to add it, and add it through the MCP only after the yes. It is the only property the brain adds here.
