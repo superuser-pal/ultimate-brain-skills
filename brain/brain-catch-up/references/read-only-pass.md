@@ -69,17 +69,13 @@ Detail for the catch-up's steps 1 and 2. Read only the sections of the steps tha
 
 15. `brain inputs list --snapshot <snapshot.json>`, with `--pull <file>` for each `pull plan` reply of step 1.14 (its `data`, saved) and `--unattended` in an unattended run. When Notion couldn't be read, `--notion-failed login` or `--notion-failed unreachable` in place of the snapshot. Keep `run`: every later `inputs` command takes it.
 - `open` is what this run accounts for, oldest first. An input in it that steps 1.3 to 1.7 didn't find is read now.
-- `written` on an input: an earlier run stopped after writing it. Finish it from what is there, and write nothing twice (brain-ingest references/ledger.md).
-- `busy`: another run has it. Close it with `--deferred question --code OTHER_RUN`.
-- `closed` needs nothing, with one exception: a row still Ready with subjects and ids still goes through brain-ingest references/selection.md §6 for its tasks.
+- What `written`, `busy` and `closed` ask of the run is in brain-ingest references/ledger.md, section 1, with the one case of a closed row that is still Ready.
 
 ## The batch's opening line (step 2)
 
 The first line is SKILL.md step 2's: "Since last time: 4 scheduled runs, 6 inputs in, 1 skipped, 1 input left out, 3 decisions waiting, 1 failed: Notion login". Then, when `unattended.weekly` in `brain status` isn't null, `This week's review is ready: …` (brain-weekly-review, "The opening line").
 
-**Then what needs the user,** from `attention.warnings` in `brain status` and nowhere else: each `message` as it is, one line each, in the order given, at most 3, then `<k> more: say "show my brain's warnings".` A warning the user acknowledged or a thing they turned off is never in that list, so never name one. Their answers:
-- **"I know":** `brain ack <key>` when the warning is `acknowledgeable`, and commit `brain.json` (`ack: <key>`). One that isn't stays until it is fixed: say so.
-- **"skip it"** about a missed run: `brain schedule dismiss <job>`.
+**Then what needs the user:** `attention.warnings` in `brain status`, and their answers ("I know", "skip it"), as brain-setup references/backup.md, "The brain's warnings", says: at most 3 lines.
 
 Then the batch, as SKILL.md step 2 says.
 

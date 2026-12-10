@@ -13,6 +13,7 @@ Every skill that writes to the brain ends its report with this line, by what hap
 | `settings.push` `auto`, and the push succeeded | none about the backup |
 | `settings.push` `remind` | `<n> changes not backed up yet (Back up after each run: remind me).` |
 | a push that failed, or wasn't made because the brain is off its working branch | `Not backed up: <reason>. Say "fix my backup".` |
+| an unattended run that did its work (brain-catch-up, brain-weekly-review) | run `brain status` again after the push: `Not backed up: …` when this run's push failed, else the message of `backup.worst`, else none. The `Run outcome:` line comes after it |
 | an unattended run that stopped off the working branch (brain-catch-up, "Unattended") | `Not run: off-working-branch. The brain is not on its working branch; say "fix my backup" in a session in the brain.` |
 
 `<n>` is `git rev-list --count @{u}..HEAD`, or every commit (`git rev-list --count HEAD`) when the branch has no upstream. `<reason>` is the **first** row that matches, in these words:

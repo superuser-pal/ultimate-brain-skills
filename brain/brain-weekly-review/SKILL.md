@@ -100,7 +100,7 @@ What `select` returns goes in the row as it is: an item whose recommendation or 
 
 Every attended session that opens with `brain status` (catch-up, Ultimate Assistant, this skill) says, before anything else it shows:
 - from `unattended.weekly`, `This week's review is ready: <a> actions and <c> clean-up items to tick, <u> cleaned (<report path>).` (`a`, `c`, `u` from its `actions`, `doubtful` and `cleaned`; a part at 0 left out) when `report` is set and is this week's (the Monday in its file name is no more than 6 days ago); this skill leaves it out, since it is about to show the review;
-- what needs the user, from `attention.warnings` alone, as brain-catch-up references/read-only-pass.md says (at most 3). A failed, unfinished or missed weekly run is one of them.
+- what needs the user, from `attention.warnings` alone, as brain-setup references/backup.md says (at most 3). A failed, unfinished or missed weekly run is one of them.
 
 ## Rules
 

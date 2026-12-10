@@ -55,5 +55,5 @@ For all that are left at once: `brain inputs close --rest --run <run> --deferred
 `brain inputs finish --run <run>`, with `--failed <step>` for each step that failed (`sync`, `ticks`, `minutes`, `documents`, `reports`, `tasks`, `publish`, `overviews`, `lint`), all of them in every call. Inside a catch-up this is the catch-up's.
 
 - **`complete: true`:** write the report.
-- **`complete: false` with inputs in `open`:** go back for each one, as SKILL.md step 13 says. An input that can't be taken in is closed with the reason that applies (section 2), never left open.
-- **`failed_places`** (Notion, the drop folder, a linked repo) can't be closed: name each under Needs you. With nothing in `open`, the report follows.
+- **`complete: false` with inputs in `open`:** go back for each one, as SKILL.md step 13 says, in a catch-up too (the same inputs still open after a second try: stop and name them). An input that can't be taken in is closed with the reason that applies (section 2), never left open.
+- **`failed_places`** (Notion, the drop folder, a linked repo, a database) can't be closed: name each under Needs you. With nothing in `open`, the report follows.

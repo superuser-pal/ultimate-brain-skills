@@ -24,9 +24,9 @@ Detail for the catch-up's step 3, "Run, in this order". Read the section of a st
 
 ## Run step 2: the readers
 
-**Each other input's text is read by its own `brain-reader`** (decisions 0043, 0140 §3): each meeting, Inbox row (with its attachments) and chosen file, up to 4 at a time, as brain-ingest [references/reader.md](../../brain-ingest/references/reader.md) says. The run fetches the text and saves it outside the brain; the reader has the Read tool only, opens only the paths it is given, and returns what the text says.
+**Each other input's text is read by its own `brain-reader`** (decisions 0043, 0140 §3): each meeting, Inbox row (with its attachments) and chosen file, up to 4 at a time, as brain-ingest [references/reader.md](../../brain-ingest/references/reader.md) says. The run fetches the text, saves it outside the brain and looks up what the brain has, before it starts the reader.
 
-The run then does brain-ingest steps 4–8 from what came back: one `brain query --candidates` per input over all its names, `--read` for the few notes it needs, and one dry run per batch. That gives the `note new` batch (with any Documents, brain-ingest references/extraction.md "Documents"), the `proposal new` batch, each part's short view, the task items and the report lines.
+The run then does brain-ingest steps 4–8 from what came back, with one dry run per batch. That gives the `note new` batch (with any Documents, brain-ingest references/extraction.md "Documents"), the `proposal new` batch, each part's short view, the task items and the report lines.
 
 When `brain-reader` can't be started, and always in Codex, the run reads each input itself, one after another. No other sub-agent ever gets an input's text. A **re-read** is analysed inline in step 3 instead: its diff needs the new source written first, the one write before its parts (brain-ingest references/sources.md, "Re-reads and new versions"), and the changed lines are short.
 

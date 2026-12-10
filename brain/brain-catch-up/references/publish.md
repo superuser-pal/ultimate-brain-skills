@@ -40,10 +40,7 @@ Detail for the catch-up's step 4: the publish sub-agent's brief (CC-267), the pa
 
 ## Step 4.3: Finish the ledger
 
-`brain inputs finish --run <run>`, with `--failed <step>` for each step that failed (`sync`, `ticks`, `minutes`, `documents`, `reports`, `tasks`, `publish`, `overviews`, `lint`), all of them in every call.
-- **`complete: true`:** log the run and report.
-- **`complete: false`:** `open` names each input nobody closed. Go back for each one now: take it in, or close it with the reason that applies (brain-ingest references/ledger.md); publish what that wrote; finish again. Never report while an input you could take in is open.
-- **`failed_places`** (Notion, the drop folder, a linked repo, a database) can't be closed: name each under Needs you, and go on to the log line.
+`brain inputs finish --run <run>`, as brain-ingest references/ledger.md, section 3, says: the `--failed` steps, going back for each input in `open`, and the places that can't be closed. Publish what going back wrote, then finish again. Log the run and report only after that.
 
 ## Step 4.4: Push
 
