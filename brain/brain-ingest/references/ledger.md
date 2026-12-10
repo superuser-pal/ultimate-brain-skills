@@ -18,7 +18,7 @@ The ledger lists what a run was given and records what became of each input. `br
 
 When Notion can't be read, pass `--notion-failed login` or `--notion-failed unreachable` in place of `--snapshot`. List before anything is published. An ingest on its own never passes `--unattended`, also when the user said to ask nothing.
 
-**The user asked for only some of what the place holds** (one meeting, the Inbox without the meetings): take those in, then close the rest with `LEFT_BY_USER` (section 2).
+**The user asked for only some of what the place holds** (one meeting, the Inbox without the meetings): take those in, then close the rest with `LEFT_BY_USER` (section 2). They stay Ready (a file stays in the queue). The report doesn't call them skipped or list them under Needs you: at most one short line says how many still wait ("3 more are Ready").
 
 The reply's `data` has `run` (the id every later command takes), `resumed` (an earlier run was left open: go on with it), `open` (the inputs to take, in order) and `closed` (those already settled; a file closed as `duplicate` moves to `processed/` as sources.md says). For an input in `open`:
 - **`written: { source, notes }`:** an earlier run stopped after writing it. Finish from what is there: write no note again, add only the proposals, log line and commit that are missing, then close it `--taken`. Never `--duplicate`.
