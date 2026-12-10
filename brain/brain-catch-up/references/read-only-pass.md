@@ -62,7 +62,7 @@ Detail for the catch-up's steps 1 and 2. Read only the sections of the steps tha
 
 ## Step 1.14: What the user marked elsewhere
 
-14. **Connected Notion databases** (decision 0134), attended or not. For each database of `brain.json` in source mode: `brain switch check database:<name>`, list its marked rows through the Notion MCP with their mapped properties only, and `brain pull plan`, as brain-ingest references/pull.md says. Each planned row is an input: its `body` goes to `note new` as given. Nothing is written back and the mark stays ticked. A database whose switch is off is neither read nor named. A refused rule or an outdated mapping reads nothing and goes under Needs you.
+14. **Connected Notion databases** (decision 0134), attended or not. For each database of `brain.json` in source mode: `brain switch check database:<name>`, list its marked rows through the Notion MCP with their mapped properties only, and `brain pull plan`, as brain-ingest references/pull.md says. Each planned row is an input: its `body` goes to `note new` as given. Nothing is written back and the mark stays ticked. A database whose switch is off is neither read nor named. A refused rule or an outdated mapping reads nothing and goes under Needs you. Each plan is recorded once in the run, after its last row or at once when it is refused, never in this pass: `brain pull record database:<name>`, then commit the paths it wrote, `brain.json` included (pull.md).
 **Labelled mail** (Gmail), attended only: the same file says how. An unattended run reads no mail and offers no connection.
 
 ## Step 1.15: The run's inputs
