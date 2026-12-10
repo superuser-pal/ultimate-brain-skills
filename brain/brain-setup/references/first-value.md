@@ -77,18 +77,12 @@ Offered only once first value passes (decision 0078 §2), on macOS and on Window
 Follow brain-catch-up's [schedule reference](../../brain-catch-up/references/schedule.md) for **both jobs at once**, in one message:
 1. **What each job does, then the two slots.** Run `brain schedule show` and show its list: when each job runs, what it reads, what it may write, what it never does, its spending ceiling, how to turn it off, and the lines of "My rules" it will apply. The yes is given to that list. Then ask, with the defaults: `Run the weekly review on its own every Monday at 08:00, and a catch-up every day at 07:30? Keep them, change a time or a day, or say no to either.` A changed time or day is taken as said; a slot the user declines is `off`.
 2. **The agent and its model:** Claude Code (Codex only as said above); offer its model as the reference says (with Claude Code a Sonnet full id, with Codex the model you are running as, by its full name); the user may name another.
-3. **The offers,** once each: `settings.publish: auto` when it is `ask`, and with Claude Code the allow list for the jobs kept, then the folder-trust step and the sign-in that lasts (below).
+3. **The offers,** once each: `settings.publish: auto` when it is `ask`, and with Claude Code the allow list for the jobs kept, then the folder-trust step and the sign-in that lasts.
 4. **What the computer needs,** the same on macOS and Windows: `Your computer runs these while you're logged in; a run missed while it was asleep or off runs within about 15 minutes of when you're back.` And that the schedule runs on this computer only.
 
 Then install as the reference's step 4 says: `brain schedule install <job> --at … [--days …] --agent <agent> --model <id>` for each kept slot (the first with `--agent` and `--model`), `brain schedule remove <job>` for a declined one once the object exists, and with both declined `brain config set settings.schedule '"off"'`. Commit `brain.json` (and `.claude/settings.json` when it changed).
 
-**A sign-in that lasts,** offered once, with Claude Code only: `A claude.ai sign-in ends after a while, and a scheduled run can't renew it. In a terminal of your own, not here, run claude setup-token, copy the token it prints, then run brain schedule token set and paste it when asked. Your scheduled runs then sign in with it for a year; run the two again to renew it.`
-- Give the second command with the brain's folder: `brain schedule token set --brain <brain folder>`. It needs the schedule installed first.
-- **The token is typed only in the user's own terminal.** Never run either command yourself, and never ask for the token here. If the user pastes it in the chat, don't use or repeat it: tell them to make a new one.
-- It is kept in this computer's secure store (the Keychain on macOS, the Credential Manager on Windows), and only the scheduled runs read it. A second computer needs its own.
-- When the user says it is done, check that `brain status`'s `schedule.token.state` is `saved`, commit `brain.json`, and say that `brain schedule token remove` takes it away.
-
-**Later, in a session in the brain:** "what runs on its own?" is `brain schedule show`. "Pause my schedule" (or "until Friday") is `brain schedule pause [--until <YYYY-MM-DD>]`, and "resume my schedule" is `brain schedule resume`; commit `brain.json` after each. The runs that fell inside a pause are not caught up.
+**The sign-in that lasts** (`claude setup-token`, then `brain schedule token set`) needs the schedule installed first, and is typed only in the user's own terminal, as the reference's section 2 says. When the user says it is done, check that `brain status`'s `schedule.token.state` is `saved`, and commit `brain.json`.
 
 - **Done** (one slot or both installed): log `step=schedule result=done`, commit.
 - **Both declined:** log `step=schedule result=declined`, commit. Never asked again; "schedule my brain" turns it on later.

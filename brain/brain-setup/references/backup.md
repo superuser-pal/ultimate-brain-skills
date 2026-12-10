@@ -74,12 +74,12 @@ One line: `Backup fixed: <n> changes backed up.` (`<n>` the commits the push sen
 
 ## The brain's warnings, and "I know"
 
-`brain status` lists what needs the user in `attention.warnings`, the backup's lines among them. An attended session that opens with `brain status` says each `message` as it is, one line each, run problems and missed runs first, **at most 3 lines**, then `<k> more: say "show my brain's warnings".` Add no warning of your own about the schedule or the backup. What the user turned off by choice, or already said "I know" to, is shown only when they ask.
+`brain status` lists what needs the user in `attention.warnings`, the backup's lines among them. An attended session that opens with `brain status` says each `message` as it is, one line each, in the order given (run problems and missed runs come first), **at most 3 lines**, then `<k> more: say "show my brain's warnings".` Add no warning of your own about the schedule or the backup. What the user turned off by choice, or already said "I know" to, is shown only when they ask.
 
 | The user says | Do |
 |---|---|
 | "show my brain's warnings" | every message of `attention.warnings` |
-| "I know", about a warning with `acknowledgeable` `true` | `brain ack <key>`, then commit `brain.json` (`settings: acknowledged <key>`). It stays quiet until the thing it names changes |
+| "I know", about a warning with `acknowledgeable` `true` | `brain ack <key>`, then commit `brain.json` (`ack: <key>`). It stays quiet until the thing it names changes |
 | "I know", about one with `acknowledgeable` `false` (a failed push, a run that can't sign in, a missed run) | nothing is written: say the step its message names |
 | "skip it", about a missed run | `brain schedule dismiss <job>` (`catch-up` or `weekly-review`). It is this computer's record: nothing to commit |
 | "catch up" or "weekly review", about a missed run | run it now |
