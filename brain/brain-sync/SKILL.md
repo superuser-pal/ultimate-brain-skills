@@ -31,7 +31,7 @@ Run CLI commands as `brain <command> --brain <brain> --json`. Database ids come 
    | Factories | never (decision 0113): the row is the brain's, an edit there stays in Notion, and a row made by hand is never taken in |
    | Review, Decisions, Questions | never: retired in 0.16.0 (decisions 0096, 0099). Only the 0.16.0 Notion migration reads them, once ([references/review-transition.md](references/review-transition.md)) |
 
-   **Only what the plan reads:** pass each query, as `filter_properties`, the ids (from its data source's schema) of the properties `brain sync properties` lists that it has. Ready queries, pages read by id, and queries through a tool without it are read whole.
+   **Only what the plan reads:** run `brain sync properties` and pass each query, as `filter_properties`, the schema ids of the listed properties its data source has. Ready queries, pages read by id, and queries through a tool without it are read whole.
 
    **Tracked tasks** *(Tasks; decision 0101 §6)*: run `brain sync tracked`, read each entry's task **page by its id** (never a query), and pass one `tasks` row for it as [references/formats.md](references/formats.md), "Reading the tracked tasks and the tasks to keep as documents", says.
 
