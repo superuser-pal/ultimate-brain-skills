@@ -9,6 +9,12 @@ Only when this run publishes: unattended with `publish: ask`, or when step 2 cou
 3. **Plan** once: `brain sync plan --input <folder>/snapshot.json`, its `data` saved as `<folder>/plan.json`. Stop there: no `sync apply`.
 4. **Render** every item of this run with `--plan <folder>/plan.json`.
 
-A refusal has its next step in publishing.md's table; take it once. Where that step is `sync apply`, when a reply can't be saved as returned, or when a read fails, stop and publish nothing: no row, no Area. The report stays committed, and the next catch-up publishes it. That is an allowed end; only a read that fails is a failure (`Notion read`). `record` already ran with `publish` true, so write the `weekly` line again with `brain log weekly -`: the pairs of `record`'s line, as `brain log find weekly week=<week>` shows its last one, your `failures` as you gave them to `record` (a failed read adds `Notion read` and one to `failed`), and `published=no`. Commit only the month's log file (`log: weekly <week> not published`). The outcome line ends `not published: the next catch-up publishes it`.
+A refusal has its next step in publishing.md's table; take it once. Where that step is `sync apply`, when a reply can't be saved as returned, or when a read fails, stop and publish nothing: no row, no Area. The report stays committed, and the next catch-up publishes it. That is an allowed end; only a read that fails is a failure (`Notion read`). `record` already ran with `publish` true, so write the `weekly` line again: the pairs of `record`'s line, as `brain log find weekly week=<week>` shows its last one, given as `key=value` arguments (no file, no stdin), your `failures` as you gave them to `record` (a failed read adds `Notion read` and one to `failed`), and `published=no`:
+
+```sh
+brain log weekly - mode=unattended week=2026-W51 coverage=complete actions=3 doubtful=0 cleaned=2 targets=1 queued=0 changes=12 failed=1 failures="Notion read" published=no notes_read=40 seconds=610
+```
+
+Commit only the month's log file (`log: weekly <week> not published`). The outcome line ends `not published: the next catch-up publishes it`.
 
 A weekly review published as a Documents row in 0.15.x stays there as history: render skips it (`HISTORY`).
