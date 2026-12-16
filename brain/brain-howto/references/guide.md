@@ -677,6 +677,8 @@ From 0.21.0, on a Mac and on Windows. Claude Desktop can answer from your brain 
 3. When it asks for **Your brain folder**, pick the folder of your brain.
 4. In your agent session (Claude Code or Codex), say "switch on Claude Desktop". Until then it reads nothing.
 
+On Windows, nobody has installed the extension by hand yet.
+
 **What you can ask it:** "What did we decide about the Acme launch?", "Where does Acme website stand?", "Save this for my brain: …".
 
 - **It reads, and it saves captures. Nothing else.** It can't change a note, a task or Notion.
@@ -768,6 +770,8 @@ Your agent knows how your work is organised from the start of every session. You
 
 **What belongs to a Project or an Area.** Ask "what's in Acme website?" or "what's open in Clients?". The agent reads the page's **Brief**, which lists its recent decisions, open questions, meetings and, when Documents is on, its Documents (an Area's Brief also lists its Projects), and reads the tasks live from Notion each time, so you always get today's status.
 
+**Asking a question** changes nothing your brain knows. In your brain folder it adds one line to the log: how many notes were read and how long it took, never what you asked. From a linked repo it adds nothing.
+
 **Linked folders** show only their own place: the Project (when the folder serves exactly one), its Area and the Area's Domain. The folder of a connected Factory also says that a session starts from its tasks, and names none of them. The block there is committed in that repository, which other people may read, so the rest of your structure stays in your brain.
 
 ---
@@ -848,6 +852,7 @@ Run these in Claude Code or Codex, from your brain's folder.
 | A save was stopped because it changes a skill | Skills are the product's, and an upgrade would ask you about the edit | Keep it as your own version, or drop it: your agent asks |
 | A scheduled run didn't start because of your version of a skill | You haven't said it may run without you | "let my brain-catch-up run on schedule" |
 | A note you keep on your computer is still in Notion | Its page was there before: the brain never deletes it | Delete the page in Notion yourself |
+| "title withheld: awaiting cleanup" beside a note | You excluded something that note still holds, so the brain doesn't show its name | "what needs my decision", then answer what to remove |
 | ChatGPT or Claude uses old facts | The pack you uploaded is a copy | Make the pack again, delete the old file there, upload the new one |
 | A meeting you created for next week sits in Upcoming | Future meetings stay out of the review queue | Nothing; it moves to Meetings → Review after its date |
 | Text you typed in a project's Project brief disappeared | The brain rewrites the Project brief and Decision log on every sync | Put your notes on the page outside those toggles (in a page from before 0.19.0, in **My notes**) |
