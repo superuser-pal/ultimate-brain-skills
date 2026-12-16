@@ -59,7 +59,7 @@ End the round with `Answer each (for example "1a, 2: March, 3 later"), or say "m
 | an `add_to_note` with `section: from_the_brain` | `From the brain, add to the end of <Document>?`, each line of its `content` lettered with the note it cites, then `All, all except …, none, or later?` (brain-ingest references/task-document.md). All: `approve`. All except: `reject` it and write one new `add_to_note` with the lines kept, approved in the same `apply`. None: `reject` |
 | any other pending proposal (an `add_link` or `add_to_note` of its own, a fact with no `before` written before 0.16.0) | what it adds |
 
-**An item with `withheld`** holds something the user excluded after it was proposed. Ask it as usual, with the words the list gives in its place (`a value you excluded`), and say that they excluded what it would replace. A yes applies the new value. Don't look the old one up, and don't say "withheld" to the user.
+**An item with `withheld`** holds something the user excluded after it was proposed. Ask it as usual, with the words the list gives in its place (`a value you excluded`, `a line you excluded`), and say that they excluded what it would replace. A yes applies the new one. Don't look the old one up, and don't say "withheld" to the user.
 
 A **grouped link item** ("People on Pilot rollout: + Ana Ruiz, + Lee Chen") is one letter, decided whole. Never offer to turn down one link of a group. When the user names one ("not Lee"), say the item goes in or out whole, and ask: accept it, or turn it down (and say which link to add on its own).
 

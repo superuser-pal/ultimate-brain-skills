@@ -854,7 +854,7 @@ Run these in Claude Code or Codex, from your brain's folder.
 | A save was stopped because it changes a skill | Skills are the product's, and an upgrade would ask you about the edit | Keep it as your own version, or drop it: your agent asks |
 | A scheduled run didn't start because of your version of a skill | You haven't said it may run without you | "let my brain-catch-up run on schedule" |
 | A note you keep on your computer is still in Notion | Its page was there before: the brain never deletes it | Delete the page in Notion yourself |
-| "title withheld: awaiting cleanup" beside a note | You excluded something that note still holds, so the brain doesn't show its name | "what needs my decision", then answer what to remove |
+| "title withheld: awaiting cleanup" beside a note | You excluded something that note may still hold, or the brain can't tell which part of your input the note came from, so it doesn't show the name | "what needs my decision", then answer what to remove |
 | ChatGPT or Claude uses old facts | The pack you uploaded is a copy | Make the pack again, delete the old file there, upload the new one |
 | A meeting you created for next week sits in Upcoming | Future meetings stay out of the review queue | Nothing; it moves to Meetings → Review after its date |
 | Text you typed in a project's Project brief disappeared | The brain rewrites the Project brief and Decision log on every sync | Put your notes on the page outside those toggles (in a page from before 0.19.0, in **My notes**) |

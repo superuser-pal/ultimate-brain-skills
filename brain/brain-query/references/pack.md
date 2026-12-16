@@ -37,4 +37,4 @@ Then offer the correction: a proposal that takes it out of the note (brain-inges
 
 **On a yes:** the same command with `--replace <details.replace>`. If it answers `PACK_EDITED` again, the file changed since: ask again. Never pass `--replace` without this yes. **On a no:** nothing to run. For what they want in every pack, offer to put it in a note or in "My rules" (memory.md §6); for a version of their own, a copy under another name in `packs/`, which the brain never touches.
 
-Any other refusal (`PACK_NOT_COMMITTED`, `BRAIN_CHANGED`, `GIT_OPERATION_IN_PROGRESS`, `GIT_IDENTITY_MISSING`, `RECOVERY_NEEDED`…): say its message and stop. Never commit the pack yourself instead. `BRAIN_CHANGED` and `BRAIN_BUSY` can be run again once.
+Any other refusal (`PACK_NOT_COMMITTED`, `BRAIN_CHANGED`, `WRITE_CONFLICT`, `GIT_OPERATION_IN_PROGRESS`, `GIT_IDENTITY_MISSING`, `RECOVERY_NEEDED`…): say its message and stop. Never commit the pack yourself instead. `BRAIN_CHANGED`, `WRITE_CONFLICT` and `BRAIN_BUSY` can be run again once.
