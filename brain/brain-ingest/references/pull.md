@@ -1,6 +1,6 @@
 # What you tag in your apps, and the rows you mark in your databases
 
-What the user tags in Gmail, or puts in the one Drive folder, Slack channel, Teams channel or chat, or Google Calendar they named, comes in as a source, like any input. The steps are written for mail ("bring in my emails labelled For the brain", "pull my tagged mail"). Each other app has its section below, with only its differences; the framing, the source, the tasks and what you say hold for all. The contract is spec/capture-and-review.md §14.3 to §14.8, the command spec/cli.md §5.46 (`brain pull`). The marked rows of a connected Notion database take the same way, with the differences at the end of this page.
+What the user tags in Gmail, or puts in the one Drive folder, Slack channel, Teams channel or chat, or Google Calendar they named, comes in as a source, like any input. The steps are written for mail ("bring in my emails labelled For the brain", "pull my tagged mail"). Each other app has its section below, with only its differences; the framing, the source, the tasks and what you say hold for all. **For every app, show the rule in the five lines of "The rule" and wait for the user's yes: only then write the rule and switch the app on.** The contract is spec/capture-and-review.md §14.3 to §14.8, the command spec/cli.md §5.46 (`brain pull`). The marked rows of a connected Notion database take the same way, with the differences at the end of this page.
 
 **An app is read in a session only:** at a catch-up when its rule says `catch-up`, or when the user asks. A run without the user never opens one. Outlook and Excel aren't read: say so, and offer to paste the text or drop the file.
 
@@ -89,7 +89,7 @@ Sort each follow-up before you show it:
 
 From 0.21.0. "Bring in my Drive folder For the brain", "pull my Drive folder". The order is mail's, with these differences. Google Sheets in the folder are files like any other.
 
-1. **The rule:** `brain pull rule drive`, then `brain switch on drive`. `tag` is the folder's id and `tag_name` its name. A subfolder may have its own Area: `"areas": [{ "folder": "<subfolder id>", "area": "area-…" }]`. When two folders have the name the user gave, ask which.
+1. **The rule:** Show it in five lines, as for mail. **Only after the user's yes,** `brain pull rule drive --input <file>`, then `brain switch on drive`. `tag` is the folder's id and `tag_name` its name. A subfolder may have its own Area: `"areas": [{ "folder": "<subfolder id>", "area": "area-…" }]`. When two folders have the name the user gave, ask which.
 2. **List:** `search_files` with `'<folder id>' in ancestors` and `excludeContentSnippets: true`, every page. Without the second, the reply holds the files' text. The folders it returns are not items. They give each file's path and its folders.
    `{ "id": "1AbC…", "tags": ["1SuBf…", "1FoLd…"], "changed": "2026-11-30T09:00:00Z", "path": "Invoices/2026-11.pdf", "mime": "application/pdf" }`
    `tags` are the folder ids from the file's own folder up to the rule's, by each `parentId`. Put the rule's folder there only when that climb reaches it, never because you searched for it.
@@ -108,7 +108,7 @@ From 0.21.0. "Bring in my Drive folder For the brain", "pull my Drive folder". T
 
 From 0.21.0. "Bring in my Slack channel for-the-brain", "pull my Slack channel". Only the channel the user named is ever read.
 
-1. **The rule:** suggest a private channel called `for-the-brain` that the user forwards messages into, and say that everything in it can come in. `brain pull rule slack`, then `brain switch on slack`. `tag` is the channel's id (`C…` or `G…`), `tag_name` its name. **A rule whose tag is `saved`** is from before 0.21.0: list nothing, ask for a channel and write the rule again.
+1. **The rule:** suggest a private channel called `for-the-brain` that the user forwards messages into, and say that everything in it can come in. Show it in five lines, as for mail. **Only after the user's yes,** `brain pull rule slack --input <file>`, then `brain switch on slack`. `tag` is the channel's id (`C…` or `G…`), `tag_name` its name. **A rule whose tag is `saved`** is from before 0.21.0: list nothing, ask for a channel and write the rule again.
 2. **No Slack tools in this session:** "Slack isn't connected in this agent: connect it, then ask again." In Codex add: "Slack may not offer its connection in Codex yet. You can paste the message here." Never look for another way in.
 3. **List** with the tool that reads one channel, every page, and for a message with replies the tool that reads its thread. **Never a search.** A reply is an item of its own.
    `{ "id": "C0123ABCD/1764950520.000200", "tags": ["C0123ABCD"], "changed": "2026-12-05T16:02:00Z" }`
@@ -121,7 +121,7 @@ From 0.21.0. "Bring in my Slack channel for-the-brain", "pull my Slack channel".
 
 From 0.21.0. "Bring in my Teams channel Acme / Delivery", "pull my Teams channel". It works as Slack's channel does, with these differences.
 
-1. **The rule:** `brain pull rule teams`, then `brain switch on teams`. `tag` is the channel's or the chat's id, `tag_name` its name, a channel's as `<team> / <channel>`. One rule names one place. When two have the name the user gave, ask which. Say that everything in it can come in.
+1. **The rule:** Show it in five lines, as for mail. **Only after the user's yes,** `brain pull rule teams --input <file>`, then `brain switch on teams`. `tag` is the channel's or the chat's id, `tag_name` its name, a channel's as `<team> / <channel>`. One rule names one place. When two have the name the user gave, ask which. Say that everything in it can come in.
 2. **No Teams tools in this session:** "Teams isn't connected in this agent: connect it, then ask again. It needs a work or school account, and an administrator may have to approve the connection." Never look for another way in.
 3. **List** with the tool that reads one channel, or one chat, every page. **Never a search.** A reply under a message is an item of its own.
    `{ "id": "19:a1b2c3d4@thread.tacv2/1733500200000", "tags": ["19:a1b2c3d4@thread.tacv2"], "changed": "2026-12-06T16:00:00Z" }`
@@ -134,7 +134,7 @@ From 0.21.0. "Bring in my Teams channel Acme / Delivery", "pull my Teams channel
 
 From 0.21.0. "Bring in my Google Calendar For the brain", "pull my calendar". Only the calendar the user named is ever read.
 
-1. **The rule:** suggest a calendar of their own called **For the brain**, and say that every event in it can come in. `brain pull rule calendar`, then `brain switch on calendar`. `tag` is the calendar's id, `tag_name` its name.
+1. **The rule:** suggest a calendar of their own called **For the brain**, and say that every event in it can come in. Show it in five lines, as for mail. **Only after the user's yes,** `brain pull rule calendar --input <file>`, then `brain switch on calendar`. `tag` is the calendar's id, `tag_name` its name.
 2. **No calendar tools in this session:** "Google Calendar isn't connected in this agent: connect it, then ask again."
 3. **List** with `list_events` and the rule's `calendarId`, every page, **never a search**. **Always send the dates:** from 30 days before today to 30 days after. Without them the tool lists only the next 7 days.
    `{ "id": "evt7k2m9q4x", "tags": ["brain@group.calendar.example"], "changed": "2026-12-05T09:00:00Z" }`
