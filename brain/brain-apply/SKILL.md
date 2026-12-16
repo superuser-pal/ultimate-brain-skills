@@ -9,7 +9,7 @@ Proposals are changes the brain wants to make to what it holds (decision 0003). 
 
 Run every CLI command as `brain <command> --brain <brain> --json`. Exit 1 means some items need attention; read them. Exit 2 or 4 means your command or input was wrong: fix it. Exit 3 or 5 means stop and report. Exit 10: report a bug. If `brain` is not found (`command not found`), install it with `npm install -g ultimate-brain`, then retry.
 
-**Working files.** Make your own temporary folder with `mktemp -d`, outside the brain, and keep every `--input` file in it, never under a fixed name such as `/tmp/ub-apply`: another session would overwrite it. Inside a catch-up, use the catch-up's folder.
+**Working files.** Keep every `--input` file in `brain status`'s `run_folder`, else in your own from `mktemp -d`, outside the brain, never under a fixed name such as `/tmp/ub-apply`, which another session would overwrite. Inside a catch-up, use the catch-up's folder.
 
 **Off its working branch:** when `brain status` (run it first) has the warning `BRAIN_OFF_WORKING_BRANCH`, say its message in one line and offer "fix my backup" before writing anything (brain-setup references/backup.md, "Off the working branch, at the start of a run"). Never create a branch, a worktree or a pull request in the brain (decision 0086). A catch-up has already checked it.
 
