@@ -36,6 +36,7 @@ Ready makes an input available for processing. Processing happens when an agent 
 | Bring in mail from Gmail | Once: **“Bring in my emails labelled For the brain.”** Then label a message in Gmail and say **“Pull my tagged mail”** or **“Catch up.”** |
 | Bring in files, messages or events from an app | Once: **“Bring in my Drive folder For the brain.”** (or my Slack channel, my Teams channel, my Google Calendar, each by its name). Then **“Pull my Drive folder”** or **“Catch up.”** |
 | Take in what you saved in Claude Desktop | **“Show my captures.”** |
+| Keep a note off Notion and Claude Desktop | **“Keep this one on my computer.”** A page it already has in Notion stays until you delete it yourself. |
 | Decide what the brain is waiting for | **“What needs my decision?”** Your edits in Notion to the brain's values come first, as one question. |
 | Follow up an open question | **“Track the … question.”** It becomes a task with Kind Question, on the Tasks page. |
 | Bring Notion edits into the brain and publish changes | **“Sync with Notion.”** Your edits to the brain's values are asked before they go in. |
