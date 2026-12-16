@@ -11,6 +11,20 @@ The key layer is the small part of the brain that every context pack and Claude 
 | `project-ended`, `project-idle` | the project's Status or its end date, in Notion: the user sets it, or you do after their yes to that write |
 | `brief-old` | a proposal with the new summary, decided here (brain-apply) |
 | `person-quiet` | a proposal that takes them off the project's people |
-| `memory-old` | "Still true": an `add_to_note` proposal on that memory, `content` `Still true on <D Mon YYYY>.`, with the session key as its `source` and `passages`, applied as [memory.md](memory.md) §3.3 says: its date is then today's. Not true any more: the new rule replaces it (memory.md §5) |
+| `memory-old` | "Still true": confirm it, as below. Not true any more: the new rule replaces it ([memory.md](memory.md) §5) |
+
+**"Still true"** changes no word of the memory: never use `add_to_note` for it. `brain proposal new --input <file> --json` with the `mem-` id the check names, today's date and the session key (memory.md §3.3):
+
+```json
+{ "proposals": [ {
+  "kind": "update_fact",
+  "title": "Still true: <the memory's title>",
+  "why": "said it is still true",
+  "source": "agent:brain-query/20261216T140000Z",
+  "passages": ["agent:brain-query/20261216T140000Z"],
+  "target": "mem-…", "field": "confirmed", "after": "2026-12-16" } ] }
+```
+
+The title is in `brain query --read <mem-id> --json`; the check gives only the text. Approve the returned `prp-` id with `brain apply`, then commit and push, all as memory.md §3.3 says, with the message `memory: still true: <title>`. The check is then quiet for 180 days.
 
 The list is for this chat: never save it or send it to Notion.
