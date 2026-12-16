@@ -650,9 +650,11 @@ Your own Notion databases (a reading list, a client list) stay yours. The brain 
 
 ## A context pack for ChatGPT or Claude
 
-A context pack is a file with what matters in your work now: your rules, what you asked the brain to remember everywhere, your Areas, your active projects and the people on them. You upload it yourself, so ChatGPT or Claude knows the background. The brain sends nothing.
+A context pack is a file with what matters in your work now: your rules, what you asked the brain to remember everywhere, your Areas, your active projects and the people on them. You upload it yourself, so ChatGPT or Claude knows the background. The brain sends nothing to the app.
 
 **Make it:** "make my context pack for ChatGPT" or "make my context pack for Claude". Your agent says which files it made and what didn't fit.
+
+Your agent saves the pack's files with it, and nothing else you keep in `packs/`. They are backed up as your backup setting says. If you changed a pack by hand, it asks before replacing it. To have something in every pack, put it in a note or in your rules.
 
 **For ChatGPT:**
 1. In your ChatGPT project, delete the old `chatgpt.md` if there is one: a new file doesn't replace it.
