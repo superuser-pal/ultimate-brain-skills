@@ -43,7 +43,7 @@ Steps 2, 5, 6 and 7 and the checks before a publish or a refresh read a Document
 | `{color="c"}` at the end of a line | left out |
 | `<span color="c">x</span>`, `<span underline="true">x</span>` | `x` |
 | `<br>` | a line break |
-| `\` before one of `` \ * ~ ` $ [ ] < > { } | ^ `` (not in code) | the character alone |
+| `\` before the backslash, `*`, `~`, the backtick, `$`, `[`, `]`, `<`, `>`, `{`, `}`, the vertical bar or `^` (not in code) | the character alone |
 | `<mention-page url="URL">Title</mention-page>`, `<mention-database url="URL">Name</mention-database>` | `[Title](notion-page:<id>)`: the last 32 hexadecimal digits of the URL, written `8-4-4-4-12` |
 | a date mention | its text, by "Dates in a page's text" |
 | a toggle titled exactly "Proposed revision" or "Proposed refresh · based on Notion" | left out with its children; set `pending_revision` or `pending_refresh` |
