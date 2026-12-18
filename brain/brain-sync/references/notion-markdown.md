@@ -28,12 +28,12 @@ You don't choose the form: read what your Notion tool returns. The local Notion 
 | between two blocks | a blank line; two items of one list on consecutive lines | one line break, no blank line |
 | line break inside a block | `<br />`, or `\` at the end of a line | `<br>` |
 | empty block | `<p />` | `<empty-block/>` |
-| escapes (outside code) | only `<` is escaped, as `\<` | v2's `\<` is already the v1 escape: keep it as `\<`, one backslash. Put `\` before every other `\ * ~ ` $ [ ] > { } | ^` that is text; never inside a tag, a to-do's box `- [ ]`, a list or heading marker, or code |
+| escapes (outside code) | only `<` is escaped, as `\<` | v2's `\<` is already the v1 escape: keep it as `\<`, one backslash. Put `\` before each other one of these that is text: the backslash, `*`, `~`, the backtick, `$`, `[`, `]`, `>`, `{`, `}`, the vertical bar and `^`; never inside a tag, a to-do's box `- [ ]`, a list or heading marker, or code |
 | page mention | `<mention url="URL">Title</mention>` | `<mention-page url="URL">Title</mention-page>` |
 | database mention | `<mention url="URL" type="database">Name</mention>` | `<mention-database url="URL">Name</mention-database>` |
 | date mention | `<date start="…" end="…" start-time="…" end-time="…" time-zone="…" />` | read `start-time`, `end-time`, `time-zone` as `startTime`, `endTime`, `timeZone`; write the date's **text** by "Dates in a page's text" |
 | to-do | `- [ ] x`, `- [x] x` | the same |
-| meeting-notes block | `<meeting-notes view-url="URL">` holding `<meeting-notes-section-summary>`, `-notes>`, `-transcript>` | `<meeting-notes readOnlyViewMeetingNoteUrl="URL">` holding `<summary>`, `<notes>`, `<transcript>`, each tag and child one tab deeper than its parent |
+| meeting-notes block | `<meeting-notes view-url="URL">` holding `<meeting-notes-section-summary>`, `<meeting-notes-section-notes>`, `<meeting-notes-section-transcript>` | `<meeting-notes readOnlyViewMeetingNoteUrl="URL">` holding `<summary>`, `<notes>`, `<transcript>`, each tag and child one tab deeper than its parent |
 
 ## Not known
 
