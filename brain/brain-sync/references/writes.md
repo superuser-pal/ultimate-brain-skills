@@ -13,3 +13,10 @@ The cases of step 10 beyond a plain `create` or `update`: what to do with each i
 - **`sections` (areas, decisions 0041, 0121):** the "Area brain brief" toggle, else a "Brief" toggle (its name before 0.19.0); a page with neither gets an "Area brain brief" toggle appended at the **end** of the page, then filled. It holds the brain's read of the area, when it has one, then the facts, as render gives them.
 - **How to write a section:** through the **block API only**, never the Markdown page update, which flattens toggles on a page that has content (decision 0043): the brain-ingest skill's references/notion.md, "Writing a section through the MCP".
 - **`"mode"` on a property:** `"add"` adds pages and keeps the existing ones. `"if_empty"` writes only to an empty property: read the property first, and leave it as it is when it holds anything. It is on Meeting and Inbox relations, and on an Inbox row's **Kind**, so a Kind the user chose stands (decision 0048). Never write a meeting's Name, Date or body (0007).
+
+## Writing a block
+
+Every write of a page body, a section, a template's block or a heading that is left to you. The program writes no block (0169).
+- **The update tool's body shape.** The local MCP's `API-update-a-block` nests the body under a `type` field, and Notion answers 400. Rename a heading or rewrite a block's text with a direct `PATCH /v1/blocks/{id}` whose body names the block's type (`{ "heading_2": { "rich_text": [ … ] } }`), with the `annotations` you read sent back.
+- **Its `archived` defaults to true.** A call through that tool without `archived: false` moves the block to the trash. Send `archived: false`, or use the direct `PATCH`, and read the block back: a trashed block reads `in_trash: true`.
+- **Two databases of one name** (a test space, a template copy): take the one under the top page that holds Brain Data; with two there, stop and ask.
