@@ -157,11 +157,10 @@ A meeting's Tasks are created once, by its ingest, from the meeting's own items 
     **Push** after the run's last commit, per `settings.push` (the brain's AGENTS.md, "Write path"), never off the working branch. The report then ends with the backup line (brain-setup references/backup.md, "The report's last line"): none after a push that succeeded; `<n> changes not backed up yet (Back up after each run: remind me).` with `remind`; `Not backed up: <reason>. Say "fix my backup".` when the push failed or wasn't made.
 
 13. **Report** in three lines (decision 0037), once per run however many inputs it took. **First, the gate: `brain inputs finish --run <run>`** (references/ledger.md; inside a catch-up, the catch-up runs it). **The run ends only when it answers `complete: true`, or only `failed_places` are left.** Until then, the next thing you do is a command, never a closing message: one that says what is left, or asks the user to run it again, ends the run with that work undone.
-    - **`complete: false`:** go back for each input in `open` now. Take it in (step 3 for a meeting, references/sources.md for the rest), or close it with the reason that applies. Publish what that wrote, then finish again. "Not processed yet" is never a reason.
-    - **The same inputs still open after a second try:** stop, and name each with what was refused. Don't loop. A place in `failed_places` is named too.
+    - **`complete: false`:** go back for each input in `open` now, as references/ledger.md section 3 says; publish what that wrote, then finish again.
     - **A question to the user** (the pre-check, a part) still ends the turn; their answer goes on with the same run.
     - **An input with no ledger** (pasted text, a web page) is done when it has its `ingest:` commit, or one named reason: a blocker above, `DUPLICATE_SOURCE`, its checked row written instead, a failure with its error, or the user's "stop" or "skip".
-    - **Keep replies short, so there is room for every input:** when you need a few fields of a long `--json` reply, filter it (`jq`, or a short `python3 -c`), and print no input's text beyond the one reading it needs.
+    - **Keep replies short, so there is room for every input:** ask the CLI for only what you need (the ids you read, the command's own options), never pipe a reply through `jq`, and print no input's text beyond the one reading it needs.
 
     Then read [references/report.md](references/report.md) before you write it: the three lines' shape, what each holds, and what goes below them.
 
