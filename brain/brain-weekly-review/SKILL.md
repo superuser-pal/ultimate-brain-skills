@@ -69,13 +69,13 @@ A write that fails is logged as a failure (`Notion write`) and left out of the r
 
 ## What the run says
 
-- **Attended:** the report itself, from its first line after the frontmatter to its end, read from the file `record` wrote and shown as it is. Then one line: `Saved <path>; <published to Notion (Inbox, Week of <D Mon YYYY>) | not published yet: say "publish" or wait for the next catch-up>.`; then, when the row has an Action or an item to tick: `To decide: tick what you agree with in the row, write on an item's Your note line to change it (that item then waits for a catch-up in a session), and set the row Ready: the next catch-up applies it. Each Already cleaned line can be undone the same way, or say "undo clean-up U1".`; then, when something waits in the session, `Say "what needs my decision" for the <n> decisions waiting in the session.`; and the backup line (brain-setup references/backup.md, "The report's last line"). This run asks nothing.
+- **Attended:** the report itself, from its first line after the frontmatter to its end, read from the file `record` wrote and shown as it is. One line: `Saved <path>; <published to Notion (Inbox, Week of <D Mon YYYY>) | not published yet: say "publish" or wait for the next catch-up>.`; then, when the row has an Action or an item to tick: `To decide: tick what you agree with in the row, write on an item's Your note line to change it (that item then waits for a catch-up in a session), and set the row Ready: the next catch-up applies it. Each Already cleaned line can be undone the same way, or say "undo clean-up U1".`; then, when something waits in the session, `Say "what needs my decision" for the <n> decisions waiting in the session.`; and the backup line (brain-setup references/backup.md, "The report's last line"). This run asks nothing.
 - **Unattended:** these lines, nothing before them, the outcome line last:
   ```
   Partial: 6 checks not done (budget).
   Failed: Notion unreachable.
   Not backed up: <reason>. Say "fix my backup".
-  Run outcome: complete. Weekly review 2026-W46: 3 actions and 4 clean-up items to tick, 2 cleaned, 3 decisions waiting in the session; published.
+  Run outcome: complete. Weekly review 2026-W46: 3 actions and 4 clean-up items to tick, 2 cleaned, 3 decisions waiting in the session; row published, body waiting.
   ```
   `Partial` only when `coverage` is partial, `Failed` only when something failed. The backup line: run `brain status` again after the push; this run's own push failure, else `backup.worst`'s message, else no line. In the last line parts at 0 are left out, and `published` becomes `not published (publish: ask)`, or `not published: the next catch-up publishes it` after a pull it couldn't finish (references/pull.md).
 

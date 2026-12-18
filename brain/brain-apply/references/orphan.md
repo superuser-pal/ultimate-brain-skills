@@ -1,6 +1,6 @@
 # A page or a note that is gone (`orphan`, spec/capture-and-review.md §7.5)
 
-One question per `orphan`, in group 2 after the tracked tasks, with its note's subject when it has one. Never say the page was deleted: a page the brain lost access to reads the same, so the first line names both, and **c** stays the recommendation.
+One question per `orphan`, where it comes in `waiting`'s order, with its note's subject when it has one. Never say the page was deleted: a page the brain lost access to reads the same, so the first line names both, and **c** stays the recommendation.
 
 **`no_page`**, a note whose page is gone from Notion:
 ```
