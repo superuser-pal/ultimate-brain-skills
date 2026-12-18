@@ -1,6 +1,6 @@
 # Notion steps (Notion mode only)
 
-The CLI never calls Notion (spec/cli.md §1). You read and write Notion through the Notion MCP (decision 0015), and the CLI builds and records the payloads. Database ids are in `brain.json` under `notion.databases` (see `brain config get notion`).
+With a saved token the program reads Notion and writes its properties, and nothing else (decision 0169); everything else you read and write through the Notion MCP (decision 0015), and the CLI builds and records the payloads. Database ids are in `brain.json` under `notion.databases` (see `brain config get notion`).
 
 ## Fetch (SKILL.md step 2)
 
@@ -55,7 +55,7 @@ Do these in order, after the ingest commit: pages first, so every task's project
 
 1. **Pages: notes, meeting and sources** (no proposal is ever published: decisions are made in the session):
    1. **Publish** behind a current pull (brain-sync references/publishing.md): run `brain sync render --changed --plan <plan.json>`.
-   2. For each item:
+   2. **With a token** (`brain status`'s `notion_token.path` `program`): write the items as the brain-sync skill's Push step 10 says, and only what it leaves to you (bodies, sections, the items it names `waiting`) by the lines below. Without one, for each item:
       - **`action: create`:** create a page in `database_id` with `properties`.
       - **An Inbox `create` (a source's row):** first query the Inbox data source for a page whose **Brain ID** equals the item's `id` (one filtered query). If one exists, a previous run wrote it and stopped before recording it: write nothing, and record that page in step 4 with the item's `published`, so the source gets its `notion`. Only when none exists, create the page.
       - **`template` on a project `create`** (decision 0068): the page comes from the space's default Projects template: its tabs, then its Project brief and Decision log toggles, and no My notes (a template from before 0.19.0 has views, a Brief toggle and My notes). List the Projects data source's templates once (`GET /v1/data_sources/{id}/templates`). With a default template, create the page with `"template": { "type": "default" }` and `properties`, and no children. The template lands after the create returns: re-read the page's blocks a few times, over about 30 seconds, until the "Project brief" (or "Brief") and "Decision log" toggle headings are there, then write `sections` as below. Never append toggles to a page you just created from the template; if they don't appear, record the page with `@content_failed`, reason `TEMPLATE_NOT_APPLIED` ("Writing a section through the MCP" below). With **no default template**, create nothing for that project and record nothing for it: ask the user to create it with **New project** in Notion and put the note's id in its **Brain ID**, so the next sync links the two. Notes that relate to it stay in `pending_relations` and are written without that relation this run. The report names each new project: its Status is the user's to set.
