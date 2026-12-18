@@ -85,7 +85,7 @@ Ask once, also when the user said "unlink …", and wait for the yes. With Facto
 
 ## Health check
 
-`brain repo health [<name>]` (all repos without a name). Each error and warning with its fix in one line; infos only when they need action. references/kit.md has the fix for each code. Exit 1 means at least one error.
+`brain repo health [<name>]` (all repos without a name). Each error and warning with its fix in one line; infos only when actionable. references/kit.md has the fix for each code. Exit 1 means at least one error.
 
 ## The rollup (tracked-in-repo, Factories off)
 
