@@ -28,6 +28,8 @@ Detail for the catch-up's step 4: the publish sub-agent's brief (CC-267), the pa
 
    An entry with `pending_relations` (its meeting, project or Area not in Notion yet) waits for a later publication. The ingest is the only one that creates a meeting's Tasks (decision 0101 §5). Check names each task `dropped` (with its code), `unsure` and orphaned.
 
+   **The Scope bodies that wait** (Done when, Notes): the program writes no page body, so `sync publish --tasks`, `sync sends --start` and `sync sends` list each one in `bodies` (`write`, `page_id`, `done_when`, `notes`), and `--end --page` returns the task's `body`. In a session, write each into its page through the MCP (brain-sync references/writes.md, "Writing a block"), then `brain sync sends --body-written <write>`. An unattended run writes none: it names them as waiting for a session.
+
    **An input an earlier version took in and never published** (no entry of its note in `brain sync sends`, and no `tasks` in its frontmatter, `brain query --read <id>`): the render holds its first publish (a meeting or a capture's row whose Brain Status it sends, or a source's new Inbox row). Make its tasks by the rules its ingest uses for that kind, with `--keep`, before the sub-agent starts: a meeting's lines of `## Action items` whose owner is you (`sync tasks --meeting`); another source's explicit to-dos of yours (brain-ingest references/extraction.md, "Tasks for the owner"; `sync tasks --source`), none when it has none. Never for an input this run ingested, nor for a selected input (brain-ingest references/selection.md §6). The Done line's task count includes them; the to-dos not made go under Check.
 
 ## Step 4.1.2b: Areas of tasks
