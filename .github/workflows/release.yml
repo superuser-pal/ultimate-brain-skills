@@ -1,4 +1,7 @@
 # Snapshot releases (spec/skills-delivery.md §10.2). A refused tag creates nothing; delete it and tag again.
+# A tag an Ultimate Brain product release pushed (§10.6, §10.7) points to main's head plus the product's brain/,
+# snapshot.config.json, LICENSE and NOTICE.md. The product creates its release; this run only verifies it, waiting up to
+# ten minutes for it, and never creates, edits or replaces a release for such a tag.
 name: Release
 
 on:
@@ -16,6 +19,7 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -24,7 +28,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci --prefix tools
-      - name: Release the snapshot
+      - name: Release the snapshot, or verify a product release's
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node tools/release.mjs --tag "$GITHUB_REF_NAME"
