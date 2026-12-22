@@ -6,9 +6,9 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { loadSchema } from "../lib/cli.mjs";
-import { MAIN_CHECKS, prepareRelease, releaseNotes, releaseRefusal, snapshotDifference, tagVersion } from "../lib/release.mjs";
+import { MAIN_CHECKS, noteValues, prepareRelease, productReleaseProblems, productTag, productTagFacts, productTagRefusal, releaseNotes, releaseRefusal, snapshotDifference, tagVersion } from "../lib/release.mjs";
 import { compareVersions, parseRange, parseVersion } from "../lib/semver.mjs";
-import { sha256, validateSnapshot } from "../lib/snapshot.mjs";
+import { buildSnapshot, sha256, validateSnapshot, writeSnapshot } from "../lib/snapshot.mjs";
 import { commit, forkFiles, initRepo, run, skill, tempDir } from "./helpers.mjs";
 
 const green = MAIN_CHECKS.map((name) => ({ name, conclusion: "success" }));
@@ -86,4 +86,105 @@ test("prepareRelease packs the tag's snapshot with the tag message in the notes,
   const plain = await prepareRelease({ repo, tag: "brain-v1.0.0", repository: "https://github.com/example/x", work: tempDir(t), schema });
   assert.equal(plain.prerelease, false);
   assert.ok(plain.notes.startsWith("Integrity: "), "a lightweight tag adds no message");
+});
+
+const SOURCE = "e".repeat(40);
+const productMessage = (version = "0.23.0-rc.1") => `ultimate-brain ${version}: the skills of ${SOURCE}`;
+
+/** A public commit as the product's release makes it (§10.7): main's tree, brain/ and snapshot.config.json replaced. */
+function productCommit(repo, { files, extra = {} }) {
+  const parent = run(repo, ["rev-parse", "main"]).trim();
+  run(repo, ["checkout", "--quiet", "--detach", parent]);
+  run(repo, ["rm", "-r", "--quiet", "brain"]);
+  const sha = commit(repo, { ...files, ...extra }, productMessage());
+  run(repo, ["checkout", "--quiet", "main"]);
+  return sha;
+}
+
+test("a product release's tag message is recognised, and nothing else is", () => {
+  assert.deepEqual(productTag(`${productMessage()}\n`), { version: "0.23.0-rc.1", commit: SOURCE });
+  assert.deepEqual(productTag(productMessage("0.23.0").replace(/$/, "\r\n")), { version: "0.23.0", commit: SOURCE });
+  for (const other of ["", `Product-skills: ${SOURCE}`, `ultimate-brain 0.23: the skills of ${SOURCE}`, `ultimate-brain 0.23.0: the skills of ${SOURCE.slice(1)}`, `${productMessage()}\nmore`]) {
+    assert.equal(productTag(other), null, other);
+  }
+});
+
+test("a product tag on main's head plus brain/, snapshot.config.json, LICENSE and NOTICE.md is accepted; anything else is refused", (t) => {
+  const repo = initRepo(join(tempDir(t), "fork"));
+  commit(repo, { ...forkFiles(), "tools/build.mjs": "export {};\n", "skills/general/SKILL.md": skill("general") }, "fork");
+  const good = productCommit(repo, {
+    files: { "brain/brain-query/SKILL.md": skill("brain-query", "From the product.\n"), "brain/brain-new/SKILL.md": skill("brain-new"), "snapshot.config.json": `${JSON.stringify({ cli: ">=0.23.0 <0.24.0", linked_repo: ["brain-query"] }, null, 2)}\n`, LICENSE: "MIT License\n\nCopyright (c) 2026 Upstream Author\nAnd the product.\n" },
+  });
+  const facts = productTagFacts(repo, good, "main");
+  assert.equal(facts.parentOnMain, true);
+  assert.ok(facts.changed.includes("brain/brain-apply/SKILL.md") && facts.changed.includes("snapshot.config.json"), "a removed skill counts as a change under brain/");
+  assert.equal(productTagRefusal({ tag: "brain-v1.1.0-rc.1", ...facts }), null);
+
+  const tools = productCommit(repo, { files: { "brain/brain-query/SKILL.md": skill("brain-query") }, extra: { "tools/build.mjs": "export const changed = true;\n" } });
+  assert.match(productTagRefusal({ tag: "brain-v1.1.0-rc.1", ...productTagFacts(repo, tools, "main") }), /changes tools\/build\.mjs, outside brain\//);
+  const general = productCommit(repo, { files: { "brain/brain-query/SKILL.md": skill("brain-query") }, extra: { "skills/general/SKILL.md": skill("general", "Edited.\n") } });
+  assert.match(productTagRefusal({ tag: "brain-v1.1.0-rc.1", ...productTagFacts(repo, general, "main") }), /changes skills\/general\/SKILL\.md/);
+
+  run(repo, ["checkout", "--quiet", "-b", "side"]);
+  commit(repo, { "README.md": "off main\n" }, "side");
+  const offMain = productCommit(repo, { files: { "brain/brain-query/SKILL.md": skill("brain-query") } });
+  run(repo, ["checkout", "--quiet", "side"]);
+  run(repo, ["rm", "-r", "--quiet", "brain"]);
+  const onSide = commit(repo, { "brain/brain-query/SKILL.md": skill("brain-query", "On a side branch.\n") }, productMessage());
+  run(repo, ["checkout", "--quiet", "main"]);
+  assert.equal(productTagRefusal({ tag: "brain-v1.1.0-rc.1", ...productTagFacts(repo, offMain, "main") }), null, "built on main's head");
+  assert.match(productTagRefusal({ tag: "brain-v1.1.0-rc.1", ...productTagFacts(repo, onSide, "main") }), /parent isn't reachable from main/);
+
+  run(repo, ["merge", "--quiet", "--no-ff", "--no-edit", "side"]);
+  const merge = run(repo, ["rev-parse", "HEAD"]).trim();
+  assert.match(productTagRefusal({ tag: "brain-v1.1.0-rc.1", ...productTagFacts(repo, merge, "main") }), /2 parents/);
+  assert.match(productTagRefusal({ tag: "brain-v1.1", ...facts }), /not brain-v<SemVer/);
+});
+
+test("a product's release is verified by its notes and its tarball, against a rebuild of the tag", async (t) => {
+  const repo = initRepo(join(tempDir(t), "fork"));
+  commit(repo, forkFiles(), "fork");
+  const sha = productCommit(repo, { files: { "brain/brain-query/SKILL.md": skill("brain-query", "From the product.\n"), "snapshot.config.json": `${JSON.stringify({ cli: ">=0.23.0 <0.24.0", linked_repo: ["brain-query"] }, null, 2)}\n` } });
+  const tag = "brain-v1.1.0-rc.1";
+  const product = productTag(productMessage());
+  const work = tempDir(t);
+  const rebuilt = join(work, "rebuilt");
+  const built = buildSnapshot({ repo, commit: sha, version: "1.1.0-rc.1", repository: "https://github.com/example/ultimate-brain-skills" });
+  await writeSnapshot(built, rebuilt);
+
+  // The product's own snapshot of the same files: its manifest names the product's source commit and repository.
+  const productBuild = buildSnapshot({ repo, commit: sha, version: "1.1.0-rc.1", repository: "https://github.com/example/ultimate-brain" });
+  productBuild.manifest.source.commit = SOURCE;
+  const published = join(work, "published");
+  await writeSnapshot(productBuild, published);
+  const tarball = join(work, "ultimate-brain-skills-1.1.0-rc.1.tar.gz");
+  execFileSync("tar", ["-czf", tarball, "-C", published, "LICENSE", "NOTICE.md", "brain-query", "snapshot.json"]);
+  const extracted = join(work, "extracted");
+  mkdirSync(extracted);
+  execFileSync("tar", ["-xzf", tarball, "-C", extracted]);
+  const asset = {
+    sha256: sha256(readFileSync(tarball)),
+    invalid: await validateSnapshot(extracted, loadSchema()),
+    manifest: JSON.parse(readFileSync(join(extracted, "snapshot.json"), "utf8")),
+    difference: await snapshotDifference(extracted, rebuilt, { except: ["snapshot.json"] }),
+  };
+  const body = `Published by the product.\n\nProduct: ultimate-brain 0.23.0-rc.1 at ${SOURCE}\nIntegrity: ${built.manifest.integrity}\nTarball-SHA256: ${asset.sha256}\nCLI: >=0.23.0 <0.24.0\n`;
+  const release = { body, prerelease: true, assets: ["ultimate-brain-skills-1.1.0-rc.1.tar.gz"] };
+  const problems = (fields) => productReleaseProblems({ tag, product, built: built.manifest, release, asset, ...fields });
+
+  assert.equal(asset.invalid, null);
+  assert.deepEqual(problems({}), []);
+  assert.deepEqual(noteValues(body.replaceAll("\n", "\r\n")).cli, ">=0.23.0 <0.24.0");
+  assert.match(problems({ release: { ...release, body: body.replace(built.manifest.integrity, `sha256-${"0".repeat(64)}`) } }).join(), /Integrity line isn't/);
+  assert.match(problems({ release: { ...release, body: body.replace(asset.sha256, "0".repeat(64)) } }).join(), /Tarball-SHA256 line doesn't match/);
+  assert.match(problems({ release: { ...release, body: body.replace("CLI: >=0.23.0", "CLI: >=0.22.0") } }).join(), /CLI line isn't/);
+  assert.match(problems({ release: { ...release, body: body.replace(/^Product: .*$/m, "") } }).join(), /Product line/);
+  assert.match(problems({ release: { ...release, prerelease: false } }).join(), /isn't marked a prerelease/);
+  assert.match(problems({ asset: null }).join(), /no asset ultimate-brain-skills-1\.1\.0-rc\.1\.tar\.gz/);
+  assert.match(problems({ asset: { ...asset, manifest: { ...asset.manifest, version: "1.1.0" } } }).join(), /says version 1\.1\.0/);
+
+  writeFileSync(join(extracted, "brain-query/SKILL.md"), "tampered\n");
+  const tampered = await snapshotDifference(extracted, rebuilt, { except: ["snapshot.json"] });
+  assert.match(problems({ asset: { ...asset, difference: tampered } }).join(), /differ: brain-query\/SKILL\.md differs/);
+  assert.notEqual(await snapshotDifference(extracted, rebuilt), null, "without except, snapshot.json differs too");
 });
