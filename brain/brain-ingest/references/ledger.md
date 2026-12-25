@@ -16,13 +16,15 @@ The ledger lists what a run was given and records what became of each input. `br
 | A linked repo | `brain inputs list --only repo:<name>` |
 | What the user tags in an app ([pull.md](pull.md)) | `brain inputs list --only pull:<app> --pull <plan.json>`, `<app>` as in its rule (`gmail`, `drive`, `slack`, `teams`, `calendar`) |
 
-When Notion can't be read, pass `--notion-failed login` or `--notion-failed unreachable` in place of `--snapshot`. List before anything is published. An ingest on its own never passes `--unattended`, also when the user said to ask nothing.
+When Notion was tried and didn't answer, pass `--notion-failed login` or `unreachable` in place of `--snapshot`. List before anything is published. An ingest on its own never passes `--unattended`, also when the user said to ask nothing.
 
 **The user asked for only some of what the place holds** (one meeting, the Inbox without the meetings): take those in, then close the rest with `LEFT_BY_USER` (section 2). They stay Ready (a file stays in the queue). The report doesn't call them skipped or list them under Needs you: at most one short line says how many still wait ("3 more are Ready").
 
 The reply's `data` has `run` (the id every later command takes), `resumed` (an earlier run was left open: go on with it), `open` (the inputs to take, in order) and `closed` (those already settled; a file closed as `duplicate` is moved as sources.md says). For an input in `open`:
 - **`written: { source, notes }`:** an earlier run wrote its source and didn't finish it (it stopped, or set it aside, or failed after that). Finish from what is there: write no note again, add only the proposals, log line and commit that are missing, then close it `--taken`. Never `--duplicate`.
 - **`busy: true`:** another run has it. Leave it, and close it `--deferred question --code OTHER_RUN`.
+
+**The ledger is read only through these replies.** `_runs/` is the program's: never open, list or script it. A resumed run learns what the earlier one did from `resumed`, `written` and `closed`, its log lines from `brain log find <operation>`, and its notes from `brain query --read` on the `written` ids, never from `git show`, `git diff` or `git log -p` of a note or of `log/`.
 
 **Closed, but still Ready, with subjects and ids:** it still goes through [selection.md](selection.md) §6, since a task can be missing for a note that is already in.
 
