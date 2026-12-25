@@ -4,7 +4,18 @@ What step 2 and step 4 of a session read, written as one JSON file that `brain a
 
 ## Notion, live
 
-Read through the Notion MCP, querying each database through its data source (retrieve the database, then use its `data_sources[0].id`). Read **every row**: follow `next_cursor` until it is null. Database ids: `brain config get notion.databases` (Projects, Areas) and `brain config get notion.tasks` (the Tasks database and its property mapping; the CLI reads the done, dropped and waiting status names itself).
+Read through the Notion MCP. Database ids: `brain config get notion.databases` (Projects, Areas) and `brain config get notion.tasks` (the Tasks database and its property mapping; the CLI reads the done, dropped and waiting status names itself). Retrieve each database, then its data source (`data_sources[0].id`): its schema gives the status options and each property's id.
+
+**Ask for little from the first query.** Every query has `page_size` 15 and `filter_properties`, the ids of these properties and no others:
+
+| Database | Properties |
+|---|---|
+| Tasks | the mapped `title`, `status`, `due`, `project`, `area` and `factory`, each that isn't empty |
+| Projects | Name, Brain ID, Status, Archived |
+| Areas | Name, Brain ID, Archived |
+| Meetings (`meetings_to_review`) | Name, Date, Area, with its two conditions as the query's filter |
+
+Read **every row**: follow `next_cursor` until it is null. **A reply that isn't shown whole** (too large, saved to a file, cut short) isn't a failed read, and you never read it from the file: send the same query again from the same `start_cursor` with a smaller `page_size` (5, then 1), until it is shown.
 
 ```json
 {
@@ -38,7 +49,8 @@ Read through the Notion MCP, querying each database through its data source (ret
 - **`tasks`:** every row of the Tasks database that isn't in Notion's trash, with values from the mapped properties: `title`; `status`, the option name (`null` when empty); `due`, the first 10 characters of the date's start (`null` when empty); `projects` and `areas`, the relations' page ids, sorted (`[]` when empty); `factories`, the Factory relation's page ids, sorted (`[]` when `notion.tasks.properties.factory` is empty or the Factories module is off); `created` and `last_edited`, the page's `created_time` and `last_edited_time`. A property whose mapping is empty is sent as `null` (`status`, `due`) or `[]` (`projects`, `areas`, `factories`).
 - **`projects`, `areas`:** every row of the Projects and Areas databases: `brain_id` (Brain ID, `null` when empty), `title` (Name), `archived` (Archived); for projects also `status` (Status, `null` when empty) and `last_edited`. A project whose Status is Done or Cancelled is closed, as an archived one is: the CLI reads it so, and so do you wherever you name live projects.
 - **`meetings_to_review`,** for an area read only (brain-weekly-review references/area-read.md; a review session leaves it out): every row of the Meetings database (`notion.databases.meetings`) whose Brain Status is New and whose Date is on or before today, the machine's local date when the reads start (`date +%Y-%m-%d`, as the weekly run names its ISO week): `page_id`, `title`, `date` (the first 10 characters), `areas` (the Area relation's page ids, sorted).
-- **Example rows** (decisions 0084, 0087): leave out of `tasks`, `projects`, `areas` and `meetings_to_review` every row whose title starts with `Example · ` (the word `Example`, a space, the middle dot `·`, a space, matched exactly). They are the Notion template's invented rows, which setup removes when it connects the brain; left in, an Example Task would become a finding with offers to change it.
+- **For the weekly review only** (brain-weekly-review references/additions.md): `inbox_captures`, `goals`, `databases`, and `kind` and `check` on a task. A review session leaves them out.
+- **Example rows** (decisions 0084, 0087): leave out of `tasks`, `projects`, `areas`, `meetings_to_review`, `inbox_captures` and `goals` every row whose title starts with `Example · ` (the word `Example`, a space, the middle dot `·`, a space, matched exactly). They are the Notion template's invented rows, which setup removes when it connects the brain; left in, an Example Task would become a finding with offers to change it.
 - **Tasks module off** (`modules.tasks` false): leave out `tasks` and `task_statuses`, and don't read the Tasks database.
 - `repos` is always present (step 4 fills it; `[]` when there is none).
 
@@ -52,10 +64,10 @@ For each `repos` entry in `brain status`, run `brain repo tasks <name>` as the b
 
 ## Notion unreachable
 
-When a read fails (the MCP is missing or not logged in, or any query above fails after one retry), discard every row already read, so the findings never mix live and dated values, and write:
+When a read fails (the MCP is missing or not logged in, any query above fails after one retry, or one row alone is too large to be shown), discard every row already read, so the findings never mix live and dated values, and write:
 
 ```json
 { "as_of": "2026-11-06T10:00:00Z", "notion": "unreachable", "repos": [] }
 ```
 
-with the repos of step 4 as usual. The whole session is then **brain only**: the report's second line says so, statuses come from the brain's dated `notion_fields`, the signals that need Notion aren't computed, and no change to a Notion-owned field is offered. Brain-owned changes and "propose" are still offered; their publish waits for the next run that reaches Notion (answers.md, "Brain only").
+with the repos of step 4 as usual. The file says `unreachable` for every failed read; your words say what happened: "unreachable" only when Notion gave no answer, else that it refused the sign-in, or which database couldn't be read although Notion answered. The whole session is then **brain only**: the report's second line says so, statuses come from the brain's dated `notion_fields`, the signals that need Notion aren't computed, and no change to a Notion-owned field is offered. Brain-owned changes and "propose" are still offered; their publish waits for the next run that reaches Notion (answers.md, "Brain only").

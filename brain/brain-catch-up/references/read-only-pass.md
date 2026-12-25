@@ -12,7 +12,7 @@ Detail for the catch-up's steps 1 and 2. Read only the sections of the steps tha
 
 ## Step 1.1: Status
 
-1. **Status.** Run `brain status`; run `brain index` if `index_stale`. Note `settings` (absent means `publish: ask`, `push: auto`, `unattended.max_inputs: 10`), and `unattended` (the scheduled runs since the last attended catch-up), `modules`, and which databases are configured. Each Notion part below needs its database configured; skip the ones that aren't and name them once on the report's Needs you line. **Off its working branch:** when `brain status` has the warning `BRAIN_OFF_WORKING_BRANCH`, say its message in one line and offer "fix my backup" before the read-only pass goes on (an unattended run follows "Unattended" instead) (brain-setup references/backup.md, "Off the working branch, at the start of a run"). Never create a branch, a worktree or a pull request in the brain (decision 0086).
+1. **Status.** Run `brain status`; run `brain index` if `index_stale`. Note `settings` (absent means `publish: ask`, `push: auto`, `unattended.max_inputs: 10`), and `unattended` (the scheduled runs since the last attended catch-up), `modules`, and which databases are configured. Each Notion part below needs its database configured; skip the ones that aren't and name them once on the report's Needs you line. **Off its working branch:** when `brain status` has the warning `BRAIN_OFF_WORKING_BRANCH`, say its message in one line and offer "fix my backup" before the read-only pass goes on (an unattended run follows "Unattended" instead) (brain-setup references/backup.md, "Off the working branch, at the start of a run"). Never create a branch, a worktree or a pull request in the brain (decision 0086). **A schedule never installed on this computer** (`schedule.recorded` is `true` and every job's `bound` is `null`: a new computer, or the brain restored on one): the brain's warning already says it isn't installed; add once that it stays off here until the user says "schedule my brain", and let this catch-up finish first, so the first scheduled run finds nothing old waiting.
 
 
 ## Step 1.2: Pull plan
@@ -75,9 +75,9 @@ Detail for the catch-up's steps 1 and 2. Read only the sections of the steps tha
 
 ## Step 1.15: The run's inputs
 
-15. `brain inputs list --snapshot <snapshot.json>`, with `--pull <file>` for each `pull plan` reply of step 1.14 (its `data`, saved) and `--unattended` in an unattended run. When Notion couldn't be read, `--notion-failed login` or `--notion-failed unreachable` in place of the snapshot; when a reply couldn't be saved, so there is no snapshot, neither. Keep `run`: every later `inputs` command takes it.
+15. `brain inputs list --snapshot <snapshot.json>`, with `--pull <file>` for each `pull plan` reply of step 1.14 (its `data`, saved) and `--unattended` in an unattended run. Only when step 1.2 tried Notion and got a login error or no answer, `--notion-failed login` or `unreachable` in place of the snapshot; without one for any other reason, neither. Keep `run`: every later `inputs` command takes it.
 - `open` is what this run accounts for, oldest first. An input in it that steps 1.3 to 1.7 didn't find is read now.
-- What `written`, `busy` and `closed` ask of the run is in brain-ingest references/ledger.md, section 1, with the one case of a closed row that is still Ready.
+- What `written`, `busy` and `closed` ask, and the one closed row still Ready, are in brain-ingest references/ledger.md, section 1.
 
 ## The batch's opening line (step 2)
 
